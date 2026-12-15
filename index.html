@@ -19,7 +19,7 @@
      On a first visit (nothing saved) guess instantly from the device
      timezone / browser language so there is no flash or blocking;
      the main script then refines it by the visitor's country (IP). */
-  var supported = ["en","bn","es","hi","ar","pt","id"];
+  var supported = ["en","bn","es","hi","ar","pt","id","ur","fr","de","ru","tr","vi","th","fil","ms","it","ja","ko","zh"];
   var lg = null;
   try { lg = localStorage.getItem("toksave-lang"); } catch(e){}
   if(supported.indexOf(lg) === -1){
@@ -31,7 +31,16 @@
       "America/Sao_Paulo":"pt","Europe/Lisbon":"pt",
       "Europe/Madrid":"es","America/Mexico_City":"es",
       "Asia/Riyadh":"ar","Asia/Dubai":"ar","Africa/Cairo":"ar",
-      "Asia/Qatar":"ar","Asia/Kuwait":"ar"
+      "Asia/Qatar":"ar","Asia/Kuwait":"ar",
+      "Asia/Karachi":"ur",
+      "Europe/Paris":"fr","Europe/Brussels":"fr","America/Montreal":"fr",
+      "Europe/Berlin":"de","Europe/Vienna":"de","Europe/Zurich":"de",
+      "Europe/Moscow":"ru","Asia/Almaty":"ru",
+      "Europe/Istanbul":"tr","Asia/Istanbul":"tr",
+      "Asia/Ho_Chi_Minh":"vi","Asia/Bangkok":"th","Asia/Manila":"fil",
+      "Asia/Kuala_Lumpur":"ms","Europe/Rome":"it",
+      "Asia/Tokyo":"ja","Asia/Seoul":"ko",
+      "Asia/Shanghai":"zh","Asia/Taipei":"zh","Asia/Singapore":"zh"
     };
     try {
       var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -42,13 +51,14 @@
         ? navigator.languages : [navigator.language || "en"];
       for(var i = 0; i < langs.length && !lg; i++){
         var primary = String(langs[i] || "").toLowerCase().split(/[-_]/)[0];
+        if(primary === "tl") primary = "fil";
         if(supported.indexOf(primary) !== -1) lg = primary;
       }
     }
     if(!lg) lg = "en";
   }
   document.documentElement.setAttribute("lang", lg);
-  document.documentElement.setAttribute("dir", lg === "ar" ? "rtl" : "ltr");
+  document.documentElement.setAttribute("dir", (lg === "ar" || lg === "ur") ? "rtl" : "ltr");
   var m = document.getElementById("themeColor");
   if(m) m.setAttribute("content", t === "light" ? "#f4f6f8" : "#050507");
 })();
@@ -73,6 +83,19 @@
 <meta property="og:locale:alternate" content="ar_AR" />
 <meta property="og:locale:alternate" content="pt_BR" />
 <meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="ur_PK" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="fil_PH" />
+<meta property="og:locale:alternate" content="ms_MY" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="zh_CN" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="TokSave - TikTok Video Downloader Without Watermark HD Free" />
 <meta name="twitter:description" content="Download TikTok video without watermark in HD, plus MP3 audio and photo slideshows. Free, fast, no sign-up." />
@@ -86,7 +109,7 @@
       "url": "https://devilking40061-bot.github.io/toksave/",
       "name": "TokSave",
       "alternateName": "TokSave TikTok Video Downloader",
-      "inLanguage": ["en", "bn", "es", "hi", "ar", "pt", "id"]
+      "inLanguage": ["en", "bn", "es", "hi", "ar", "pt", "id", "ur", "fr", "de", "ru", "tr", "vi", "th", "fil", "ms", "it", "ja", "ko", "zh"]
     },
     {
       "@type": "WebApplication",
@@ -96,7 +119,7 @@
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Any (Android, iPhone, Windows, macOS)",
       "browserRequirements": "Requires JavaScript",
-      "inLanguage": ["en", "bn", "es", "hi", "ar", "pt", "id"],
+      "inLanguage": ["en", "bn", "es", "hi", "ar", "pt", "id", "ur", "fr", "de", "ru", "tr", "vi", "th", "fil", "ms", "it", "ja", "ko", "zh"],
       "description": "Free TikTok video downloader: download TikTok video without watermark in HD, save MP3 audio and photo slideshows. No app and no sign-up. টিকটক ভিডিও ওয়াটারমার্ক ছাড়া ডাউনলোড করুন।",
       "featureList": [
         "Download TikTok video without watermark in HD",
@@ -125,7 +148,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600&family=Noto+Sans+Arabic:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Hind+Siliguri:wght@400;600&family=Noto+Sans:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Thai:wght@400;700&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     color-scheme:dark;
@@ -186,7 +209,7 @@
   html{scroll-behavior:smooth}
   body{
     margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Sora","Hind Siliguri","Noto Sans Arabic","Noto Sans Devanagari",system-ui,-apple-system,sans-serif;
+    font-family:"Sora","Hind Siliguri","Noto Sans","Noto Sans Arabic","Noto Sans Devanagari","Noto Nastaliq Urdu","Noto Sans Thai","Noto Sans JP","Noto Sans KR","Noto Sans SC",system-ui,-apple-system,sans-serif;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
     overflow-x:hidden;
   }
@@ -233,6 +256,8 @@
     box-shadow:var(--menu-shadow);
     -webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);
     padding:8px;
+    max-height:min(72vh,580px);overflow-y:auto;overscroll-behavior:contain;
+    scrollbar-width:thin;scrollbar-color:var(--line) transparent;
     display:none;transform-origin:top right;
   }
   [dir="rtl"] .lang-menu{transform-origin:top left}
@@ -243,8 +268,12 @@
     from{opacity:0;transform:translateY(-8px) scale(.97)}
     to{opacity:1;transform:translateY(0) scale(1)}
   }
+  .lang-menu::-webkit-scrollbar{width:6px}
+  .lang-menu::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+  .lang-menu::-webkit-scrollbar-track{background:transparent}
   .lang-menu-head{
-    display:flex;align-items:center;gap:8px;padding:8px 10px 10px;
+    position:sticky;top:-8px;z-index:2;background:var(--menu-bg);
+    display:flex;align-items:center;gap:8px;padding:12px 10px 10px;margin:-8px -2px 2px;
     font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
   }
   .lang-menu-head svg{color:var(--cyan-text);flex:none}
@@ -600,6 +629,71 @@
           <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="id" tabindex="-1">
             <span class="lang-chip" aria-hidden="true">ID</span>
             <span class="lang-names"><span class="lang-name">Bahasa Indonesia</span><span class="lang-sub">Indonesian</span></span>
+            <svg class="lang-check" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+          </button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="ur" tabindex="-1">
+            <span class="lang-chip" aria-hidden="true">UR</span>
+            <span class="lang-names"><span class="lang-name">اردو</span><span class="lang-sub">Urdu</span></span>
+            <svg class="lang-check" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+          </button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="fr" tabindex="-1">
+            <span class="lang-chip" aria-hidden="true">FR</span>
+            <span class="lang-names"><span class="lang-name">Français</span><span class="lang-sub">French</span></span>
+            <svg class="lang-check" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+          </button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="de" tabindex="-1">
+            <span class="lang-chip" aria-hidden="true">DE</span>
+            <span class="lang-names"><span class="lang-name">Deutsch</span><span class="lang-sub">German</span></span>
+            <svg class="lang-check" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+          </button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="ru" tabindex="-1">
+            <span class="lang-chip" aria-hidden="true">RU</span>
+            <span class="lang-names"><span class="lang-name">Русский</span><span class="lang-sub">Russian</span></span>
+            <svg class="lang-check" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+          </button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="tr" tabindex="-1">
+            <span class="lang-chip" aria-hidden="true">TR</span>
+            <span class="lang-names"><span class="lang-name">Türkçe</span><span class="lang-sub">Turkish</span></span>
+            <svg class="lang-check" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+          </button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="vi" tabindex="-1">
+            <span class="lang-chip" aria-hidden="true">VI</span>
+            <span class="lang-names"><span class="lang-name">Tiếng Việt</span><span class="lang-sub">Vietnamese</span></span>
+            <svg class="lang-check" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+          </button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="th" tabindex="-1">
+            <span class="lang-chip" aria-hidden="true">TH</span>
+            <span class="lang-names"><span class="lang-name">ไทย</span><span class="lang-sub">Thai</span></span>
+            <svg class="lang-check" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+          </button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="fil" tabindex="-1">
+            <span class="lang-chip" aria-hidden="true">FIL</span>
+            <span class="lang-names"><span class="lang-name">Filipino</span><span class="lang-sub">Filipino</span></span>
+            <svg class="lang-check" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+          </button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="ms" tabindex="-1">
+            <span class="lang-chip" aria-hidden="true">MS</span>
+            <span class="lang-names"><span class="lang-name">Bahasa Melayu</span><span class="lang-sub">Malay</span></span>
+            <svg class="lang-check" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+          </button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="it" tabindex="-1">
+            <span class="lang-chip" aria-hidden="true">IT</span>
+            <span class="lang-names"><span class="lang-name">Italiano</span><span class="lang-sub">Italian</span></span>
+            <svg class="lang-check" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+          </button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="ja" tabindex="-1">
+            <span class="lang-chip" aria-hidden="true">JA</span>
+            <span class="lang-names"><span class="lang-name">日本語</span><span class="lang-sub">Japanese</span></span>
+            <svg class="lang-check" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+          </button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="ko" tabindex="-1">
+            <span class="lang-chip" aria-hidden="true">KO</span>
+            <span class="lang-names"><span class="lang-name">한국어</span><span class="lang-sub">Korean</span></span>
+            <svg class="lang-check" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+          </button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="zh" tabindex="-1">
+            <span class="lang-chip" aria-hidden="true">ZH</span>
+            <span class="lang-names"><span class="lang-name">中文简体</span><span class="lang-sub">Chinese (Simplified)</span></span>
             <svg class="lang-check" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
           </button>
         </div>
@@ -1330,6 +1424,526 @@
     opt_hd:"Download HD",opt_sd:"Download SD",opt_video:"Download Video",opt_mp3:"Download Audio MP3",
     no_watermark:"tanpa watermark",bg_music:"musik latar",
     photo_alt:"Foto TikTok {n} — ketuk untuk mengunduh ukuran penuh",cover_alt:"Sampul video TikTok",avatar_alt:"Foto profil kreator TikTok"
+  },
+  ur:{
+    doc_title:"TokSave - واٹر مارک کے بغیر TikTok ویڈیو ڈاؤن لوڈر HD مفت",nav_how:"استعمال کیسے کریں",nav_features:"خصوصیات",
+    nav_faq:"سوالات",lang_label:"زبان",theme_light:"لائٹ",
+    theme_dark:"ڈارک",theme_to_light:"لائٹ تھیم پر جائیں",theme_to_dark:"ڈارک تھیم پر جائیں",
+    theme_title:"ڈارک / لائٹ تھیم",hero_title:"TikTok ویڈیو ڈاؤن لوڈر<br><span class=\"c\">واٹر مارک</span> <span class=\"p\">کے بغیر</span>",hero_p:"TokSave ایک مفت <strong>TikTok ویڈیو ڈاؤن لوڈر</strong> ہے: کوئی بھی TikTok لنک پیسٹ کریں اور <strong>واٹر مارک کے بغیر TikTok ویڈیو</strong> HD میں ڈاؤن لوڈ کریں۔ MP3 آڈیو یا تصویری سلائیڈ شو بھی لے سکتے ہیں — کوئی ایپ یا سائن اپ نہیں۔",
+    hero_p2:"کسی بھی فون، ٹیبلیٹ یا کمپیوٹر پر مفت اور تیز — دنیا بھر میں کام کرتا ہے۔",placeholder:"یہاں TikTok لنک پیسٹ کریں…  https://www.tiktok.com/@user/video/…",input_aria:"TikTok ویڈیو لنک",
+    paste:"پیسٹ کریں",pasting:"پیسٹ ہو رہا ہے…",pasted:"✓ پیسٹ ہو گیا",
+    download_video:"ویڈیو ڈاؤن لوڈ کریں",fetching:"ویڈیو تلاش ہو رہی ہے…",tool_note:"tiktok.com، vt.tiktok.com اور vm.tiktok.com لنکس پر کام کرتا ہے · HD ویڈیو · MP3 آڈیو · تصویری سلائیڈ شو",
+    preview_show:"پہلے دیکھیں",preview_hide:"پیش منظر بند کریں",preview_small:"ڈاؤن لوڈ سے پہلے ویڈیو دیکھ لیں",
+    preview_note:"یہ صرف دیکھنے کے لیے ہے — پسند آئے تو نیچے کے بٹن سے HD / SD / MP3 ڈاؤن لوڈ کریں۔",save_hint:"ڈاؤن لوڈ بٹن دبائیں اور فائل <b>براہ راست</b> آپ کے آلے میں محفوظ ہو جائے گی — کوئی نیا صفحہ نہیں کھلے گا۔",save_hint_video:"پہلے <b>▶ پہلے دیکھیں</b> دبا کر ویڈیو دیکھ لیں، پھر HD / SD / MP3 بٹن فائل <b>براہ راست</b> ڈاؤن لوڈ کریں گے — کوئی نیا صفحہ یا اضافی اجازت نہیں۔ اگر براؤزر خود پوچھے تو <b>Allow / Download</b> دبائیں؛ یہ ایک بار کی حفاظتی جانچ ہے۔",
+    save_hint_photo:"کسی بھی تصویر پر ٹیپ کریں، وہ براہ راست مکمل سائز میں ڈاؤن لوڈ ہو گی۔",again:"ایک اور ویڈیو ڈاؤن لوڈ کریں",ad_native:"اشتہار · Native Banner",
+    ad_direct:"اشتہار · Direct Link",ad_728:"اشتہار · 728×90",ad_300:"اشتہار · 300×250",
+    ad_160300:"اشتہار · 160×300",ad_468:"اشتہار · 468×60",ad_160600:"اشتہار · 160×600",
+    ad_space_native:"<b>اشتہار کی جگہ — Native Banner</b><br>آپ کا اشتہار یہاں ہو سکتا ہے",ad_space_728:"<b>اشتہار کی جگہ — 728×90</b><br>آپ کا اشتہار یہاں ہو سکتا ہے",ad_space_300:"<b>اشتہار کی جگہ — 300×250</b><br>آپ کا اشتہار یہاں ہو سکتا ہے",
+    ad_space_160300:"<b>اشتہار کی جگہ<br>160×300</b><br>آپ کا اشتہار یہاں ہو سکتا ہے",ad_space_468:"<b>اشتہار کی جگہ — 468×60</b> · آپ کا اشتہار یہاں ہو سکتا ہے",ad_space_160600:"<b>اشتہار کی جگہ<br>160×600</b><br>آپ کا اشتہار یہاں ہو سکتا ہے",
+    ad_space_320:"<b>اشتہار کی جگہ — 320×50</b> · آپ کا اشتہار یہاں ہو سکتا ہے",direct_link_text:"اسپانسرڈ — یہ آفر دیکھیں",close_ad:"اشتہار بند کریں",
+    how_h2:"واٹر مارک کے بغیر TikTok ویڈیو کیسے ڈاؤن لوڈ کریں",how_sub:"صرف تین ٹیپ۔ کوئی ایپ یا سائن اپ نہیں۔",step1_h:"لنک کاپی کریں",
+    step1_p:"TikTok کھولیں، ویڈیو پر <b>Share</b> دبائیں، پھر <b>Copy link</b> دبائیں۔",step2_h:"یہاں پیسٹ کریں",step2_p:"اوپر والے باکس میں لنک پیسٹ کر کے <b>ویڈیو ڈاؤن لوڈ کریں</b> دبائیں۔",
+    step3_h:"HD میں محفوظ کریں",step3_p:"<b>واٹر مارک کے بغیر HD</b>، عام ورژن، یا صرف <b>MP3</b> آواز منتخب کریں۔",feat_h2:"یہ TikTok ویڈیو ڈاؤن لوڈر کیوں استعمال کریں؟",
+    feat_sub:"سست موبائل ڈیٹا پر بھی کسی بھی فون پر تیز چلنے کے لیے بنایا گیا ہے۔",feat1_h:"HD، واٹر مارک کے بغیر",feat1_p:"صاف اصل معیار — محفوظ ویڈیو پر TikTok کا لوگو نہیں ہو گا۔",
+    feat2_h:"MP3 آڈیو ڈاؤن لوڈ",feat2_p:"کسی بھی TikTok سے صرف گانا یا آواز MP3 فائل کے طور پر محفوظ کریں۔",feat3_h:"تصویری سلائیڈ شو بھی",
+    feat3_p:"تصویری پوسٹ ہے؟ ہر تصویر مکمل سائز میں ایک ٹیپ میں ڈاؤن لوڈ کریں۔",feat4_h:"مفت استعمال",feat4_p:"کوئی اکاؤنٹ یا ایپ نہیں۔ Android، iPhone اور کمپیوٹر پر کام کرتا ہے۔",
+    faq_h2:"TikTok ڈاؤن لوڈر — عام سوالات",faq_sub:"TokSave سے TikTok ویڈیوز ڈاؤن لوڈ کرنے کے مختصر جوابات۔",faq1_q:"واٹر مارک کے بغیر TikTok ویڈیو کیسے ڈاؤن لوڈ کروں؟",
+    faq1_a:"TikTok کے Share مینو سے ویڈیو لنک کاپی کریں، اس صفحے کے اوپر والے باکس میں پیسٹ کریں، ”ویڈیو ڈاؤن لوڈ کریں“ دبائیں، پھر ”HD ڈاؤن لوڈ — واٹر مارک کے بغیر“ منتخب کریں۔ صاف HD فائل براہ راست آپ کے آلے میں محفوظ ہو جائے گی۔",faq2_q:"کیا TokSave مفت ہے؟ اکاؤنٹ چاہیے؟",faq2_a:"جی ہاں، یہ بالکل مفت ہے۔ کوئی سائن اپ یا ایپ نہیں چاہیے، اور یہ Android، iPhone، ٹیبلیٹ یا کمپیوٹر کے کسی بھی براؤزر میں چلتا ہے۔",
+    faq3_q:"کیا صرف موسیقی / MP3 ڈاؤن لوڈ کر سکتا ہوں؟",faq3_a:"جی ہاں۔ لنک پیسٹ کرنے کے بعد ”MP3 آڈیو ڈاؤن لوڈ“ منتخب کریں اور آپ کو ویڈیو کی صرف آواز MP3 فائل کے طور پر ملے گی۔",faq4_q:"ڈاؤن لوڈ شدہ ویڈیو کہاں جاتی ہے؟",
+    faq4_a:"Android پر یہ Downloads فولڈر میں جاتی ہے اور عام طور پر Gallery میں نظر آتی ہے۔ iPhone پر Files ایپ → Downloads کھولیں، یا وہاں سے Photos میں محفوظ کریں۔ ڈاؤن لوڈ اسی صفحے سے براہ راست شروع ہوتا ہے۔",faq5_q:"میرا لنک کام کیوں نہیں کیا؟",faq5_a:"یقینی بنائیں کہ آپ نے Share → Copy link سے مکمل لنک کاپی کیا ہے اور ویڈیو عوامی ہے۔ نجی، حذف شدہ یا علاقے میں محدود ویڈیوز نہیں لائی جا سکتیں۔ لنک دوبارہ کاپی کر کے کوشش کریں۔",
+    faq6_q:"کیا TikTok تصویری سلائیڈ شو ڈاؤن لوڈ کر سکتا ہوں؟",faq6_a:"جی ہاں — تصویری پوسٹ کا لنک پیسٹ کریں اور TokSave ہر تصویر دکھائے گا تاکہ آپ انہیں مکمل سائز میں محفوظ کر سکیں، پس منظر کی موسیقی MP3 کے طور پر بھی ملے گی۔",faq7_q:"کیا یہ iPhone اور Android پر چلتا ہے؟",
+    faq7_a:"جی ہاں۔ TokSave آپ کے براؤزر میں چلتا ہے، اس لیے Android، iPhone، ٹیبلیٹ اور کمپیوٹر پر کام کرتا ہے — کچھ انسٹال نہیں کرنا۔",owner_summary:"سائٹ مالک کے لیے — Adsterra اشتہار گائیڈ (تمام فارمیٹس)",footer1:"مفت TikTok ویڈیو ڈاؤن لوڈر — واٹر مارک کے بغیر HD، MP3 آڈیو، تصویری سلائیڈ شو۔",
+    footer2:"TokSave کا TikTok یا ByteDance سے کوئی تعلق نہیں۔",err_empty:"پہلے TikTok لنک پیسٹ کریں۔ TikTok کھولیں → Share → Copy link، پھر یہاں پیسٹ کریں۔",err_not_tiktok:"یہ TikTok لنک نہیں لگتا۔ براہ کرم tiktok.com، vt.tiktok.com یا vm.tiktok.com لنک پیسٹ کریں۔",
+    err_fetch:"وہ ویڈیو نہیں مل سکی۔ یہ نجی، حذف شدہ یا علاقے میں محدود ہو سکتی ہے۔ TikTok سے لنک دوبارہ کاپی کر کے (Share → Copy link) کوشش کریں۔",paste_empty_btn:"خالی ہے!",paste_tap_box:"👇 باکس پر ٹیپ کریں",
+    paste_hint_html:"👆 <b>اب اوپر والے باکس کو دیر تک دبائیں</b> (دبا کر رکھیں)، پھر <b>Paste</b> پر ٹیپ کریں۔<br>لنک آتے ہی ہم خود بخود ویڈیو تلاش کرنا شروع کر دیں گے — اور کچھ دبانے کی ضرورت نہیں۔<br><span style=\"opacity:.85\">آپ کا براؤزر بٹن کو براہ راست کلپ بورڈ پڑھنے نہیں دیتا، اس لیے یہی طریقہ ہے۔</span>",clipboard_empty_html:"آپ کا کلپ بورڈ خالی ہے — پہلے TikTok سے <b>Share → Copy link</b> کر کے لنک کاپی کریں، پھر دوبارہ <b>پیسٹ کریں</b> دبائیں۔",dl_downloading:"ڈاؤن لوڈ ہو رہا ہے… {pct}%",
+    dl_downloading_mb:"ڈاؤن لوڈ ہو رہا ہے… {mb} MB",dl_wait:"ڈاؤن لوڈ ہو رہا ہے، تھوڑا انتظار کریں…",dl_progress:"ڈاؤن لوڈ ہو رہا ہے… <b>{pct}%</b> ({mb} MB) — اسی صفحے پر رہیں۔",
+    dl_progress_mb:"ڈاؤن لوڈ ہو رہا ہے… <b>{mb} MB</b> — اسی صفحے پر رہیں۔",dl_saved_btn:"✓ محفوظ ہو گیا — دوبارہ ڈاؤن لوڈ",dl_saved_html:"✅ <b>ڈاؤن لوڈ مکمل!</b> فائل: <b>{file}</b> — اپنا Downloads فولڈر / Gallery دیکھیں۔<br>اگر براؤزر نیچے اجازت مانگے تو <b>Allow / Download</b> دبائیں — یہ براؤزر کی اپنی حفاظتی جانچ ہے، عام طور پر صرف ایک بار۔",
+    dl_fail_html:"⚠️ یہ فائل براہ راست ڈاؤن لوڈ نہیں ہو سکی (نیٹ ورک/CORS نے روکا)۔ بٹن دوبارہ دبائیں؛ پھر بھی ناکام ہو تو آخری حل کے طور پر <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">فائل کھولنے کے لیے یہاں ٹیپ کریں</a>، پھر ⋮ مینو / دیر تک دبا کر <b>Download</b> منتخب کریں۔",stat_long:"{v} طویل",stat_views:"{v} ویوز",
+    stat_likes:"{v} لائکس",stat_comments:"{v} تبصرے",stat_shares:"{v} شیئرز",
+    creator_default:"TikTok تخلیق کار",video_default:"TikTok ویڈیو",opt_hd:"HD ڈاؤن لوڈ",
+    opt_sd:"SD ڈاؤن لوڈ",opt_video:"ویڈیو ڈاؤن لوڈ",opt_mp3:"MP3 آڈیو ڈاؤن لوڈ",
+    no_watermark:"واٹر مارک کے بغیر",bg_music:"پس منظر کی موسیقی",photo_alt:"TikTok تصویر {n} — مکمل سائز میں ڈاؤن لوڈ کرنے کے لیے ٹیپ کریں",
+    cover_alt:"TikTok ویڈیو کا سرورق",avatar_alt:"TikTok تخلیق کار کی پروفائل تصویر"
+  },
+  fr:{
+    doc_title:"TokSave - Télécharger des vidéos TikTok sans filigrane HD gratuit",nav_how:"Comment utiliser",nav_features:"Fonctionnalités",
+    nav_faq:"FAQ",lang_label:"Langue",theme_light:"Clair",
+    theme_dark:"Sombre",theme_to_light:"Passer au thème clair",theme_to_dark:"Passer au thème sombre",
+    theme_title:"Thème sombre / clair",hero_title:"Télécharger des vidéos TikTok<br><span class=\"c\">Sans</span> <span class=\"p\">filigrane</span>",hero_p:"TokSave est un <strong>téléchargeur de vidéos TikTok</strong> gratuit : collez n’importe quel lien TikTok pour <strong>télécharger la vidéo sans filigrane</strong> en HD. Vous pouvez aussi récupérer l’audio MP3 ou le diaporama photo — sans application ni inscription.",
+    hero_p2:"Gratuit et rapide sur tout téléphone, tablette ou ordinateur — partout dans le monde.",placeholder:"Collez ici le lien TikTok…  https://www.tiktok.com/@user/video/…",input_aria:"Lien de la vidéo TikTok",
+    paste:"Coller",pasting:"Collage…",pasted:"✓ Collé",
+    download_video:"Télécharger la vidéo",fetching:"Recherche de la vidéo…",tool_note:"Fonctionne avec les liens tiktok.com, vt.tiktok.com et vm.tiktok.com · Vidéo HD · Audio MP3 · Diaporamas photo",
+    preview_show:"Aperçu",preview_hide:"Masquer l’aperçu",preview_small:"Regardez la vidéo avant de la télécharger",
+    preview_note:"Ceci sert uniquement à regarder — si elle vous plaît, téléchargez HD / SD / MP3 avec les boutons ci-dessous.",save_hint:"Touchez un bouton de téléchargement et le fichier s’enregistre <b>directement</b> sur votre appareil — sans nouvelle page.",save_hint_video:"Touchez d’abord <b>▶ Aperçu</b> pour regarder la vidéo, puis les boutons HD / SD / MP3 téléchargent le fichier <b>directement</b> — sans nouvelle page ni autorisation supplémentaire. Si votre navigateur le demande, touchez <b>Autoriser / Télécharger</b> : c’est un contrôle de sécurité unique.",
+    save_hint_photo:"Touchez une photo pour la télécharger directement en pleine taille.",again:"Télécharger une autre vidéo",ad_native:"Publicité · Native Banner",
+    ad_direct:"Publicité · Direct Link",ad_728:"Publicité · 728×90",ad_300:"Publicité · 300×250",
+    ad_160300:"Publicité · 160×300",ad_468:"Publicité · 468×60",ad_160600:"Publicité · 160×600",
+    ad_space_native:"<b>Espace publicitaire — Native Banner</b><br>Votre annonce pourrait être ici",ad_space_728:"<b>Espace publicitaire — 728×90</b><br>Votre annonce pourrait être ici",ad_space_300:"<b>Espace publicitaire — 300×250</b><br>Votre annonce pourrait être ici",
+    ad_space_160300:"<b>Espace publicitaire<br>160×300</b><br>Votre annonce pourrait être ici",ad_space_468:"<b>Espace publicitaire — 468×60</b> · Votre annonce pourrait être ici",ad_space_160600:"<b>Espace publicitaire<br>160×600</b><br>Votre annonce pourrait être ici",
+    ad_space_320:"<b>Espace publicitaire — 320×50</b> · Votre annonce pourrait être ici",direct_link_text:"Sponsorisé — voir cette offre",close_ad:"Fermer la publicité",
+    how_h2:"Comment télécharger une vidéo TikTok sans filigrane",how_sub:"Trois touches. Aucune application à installer, aucune inscription.",step1_h:"Copiez le lien",
+    step1_p:"Ouvrez TikTok, touchez <b>Partager</b> sur la vidéo, puis <b>Copier le lien</b>.",step2_h:"Collez-le ici",step2_p:"Collez le lien dans la case ci-dessus et appuyez sur <b>Télécharger la vidéo</b>.",
+    step3_h:"Enregistrez en HD",step3_p:"Choisissez <b>HD sans filigrane</b>, la version normale, ou seulement le son <b>MP3</b>.",feat_h2:"Pourquoi utiliser ce téléchargeur TikTok ?",
+    feat_sub:"Conçu pour être rapide sur tout téléphone, même avec des données mobiles lentes.",feat1_h:"HD, sans filigrane",feat1_p:"Qualité d’origine propre — aucun logo TikTok sur votre vidéo enregistrée.",
+    feat2_h:"Téléchargement audio MP3",feat2_p:"Enregistrez uniquement la chanson ou le son de n’importe quel TikTok en fichier MP3.",feat3_h:"Diaporamas photo aussi",
+    feat3_p:"Publications photo ? Téléchargez chaque image en pleine taille, en une touche.",feat4_h:"Gratuit",feat4_p:"Aucun compte, aucune application. Fonctionne sur Android, iPhone et ordinateur.",
+    faq_h2:"Téléchargeur TikTok — questions fréquentes",faq_sub:"Réponses rapides sur le téléchargement de vidéos TikTok avec TokSave.",faq1_q:"Comment télécharger une vidéo TikTok sans filigrane ?",
+    faq1_a:"Copiez le lien depuis le menu Partager de TikTok, collez-le dans la case en haut de cette page, appuyez sur Télécharger la vidéo, puis choisissez « Télécharger HD — sans filigrane ». Le fichier HD propre s’enregistre directement sur votre appareil.",faq2_q:"TokSave est-il gratuit ? Faut-il un compte ?",faq2_a:"Oui, c’est entièrement gratuit. Aucune inscription, aucune application à installer, et cela fonctionne dans tout navigateur sur Android, iPhone, tablette ou ordinateur.",
+    faq3_q:"Puis-je télécharger uniquement la musique / MP3 ?",faq3_a:"Oui. Après avoir collé un lien, choisissez « Télécharger l’audio MP3 » et vous obtiendrez uniquement le son de la vidéo en fichier MP3.",faq4_q:"Où va la vidéo téléchargée ?",
+    faq4_a:"Sur Android, elle arrive dans le dossier Téléchargements et apparaît généralement dans la Galerie. Sur iPhone, ouvrez l’app Fichiers → Téléchargements, ou enregistrez-la dans Photos. Le téléchargement démarre directement sur cette page.",faq5_q:"Pourquoi mon lien n’a-t-il pas fonctionné ?",faq5_a:"Assurez-vous d’avoir copié le lien complet via Partager → Copier le lien et que la vidéo est publique. Les vidéos privées, supprimées ou bloquées par région ne peuvent pas être récupérées. Copiez le lien à nouveau et réessayez.",
+    faq6_q:"Puis-je télécharger les diaporamas photo TikTok ?",faq6_a:"Oui — collez le lien d’une publication photo et TokSave affichera chaque image pour l’enregistrer en pleine taille, avec la musique de fond en MP3.",faq7_q:"Cela fonctionne-t-il sur iPhone et Android ?",
+    faq7_a:"Oui. TokSave fonctionne dans votre navigateur, donc sur Android, iPhone, tablette et ordinateur — rien à installer.",owner_summary:"Pour le propriétaire — guide publicitaire Adsterra (tous formats)",footer1:"Téléchargeur gratuit de vidéos TikTok — HD sans filigrane, audio MP3, diaporamas photo.",
+    footer2:"TokSave n’est affilié ni à TikTok ni à ByteDance.",err_empty:"Collez d’abord un lien TikTok. Ouvrez TikTok → Partager → Copier le lien, puis collez-le ici.",err_not_tiktok:"Cela ne ressemble pas à un lien TikTok. Collez un lien tiktok.com, vt.tiktok.com ou vm.tiktok.com.",
+    err_fetch:"Impossible de récupérer cette vidéo. Elle est peut-être privée, supprimée ou bloquée par région. Copiez à nouveau le lien depuis TikTok (Partager → Copier le lien) et réessayez.",paste_empty_btn:"Vide !",paste_tap_box:"👇 Touchez la case",
+    paste_hint_html:"👆 <b>Maintenez maintenant la case ci-dessus</b> (appui long), puis touchez <b>Coller</b>.<br>Dès que le lien arrive, nous cherchons la vidéo automatiquement — rien d’autre à toucher.<br><span style=\"opacity:.85\">Votre navigateur ne laisse pas le bouton lire directement le presse-papiers.</span>",clipboard_empty_html:"Votre presse-papiers est vide — copiez d’abord un lien TikTok avec <b>Partager → Copier le lien</b>, puis touchez à nouveau <b>Coller</b>.",dl_downloading:"Téléchargement… {pct}%",
+    dl_downloading_mb:"Téléchargement… {mb} MB",dl_wait:"Téléchargement, veuillez patienter…",dl_progress:"Téléchargement… <b>{pct}%</b> ({mb} MB) — restez sur cette page.",
+    dl_progress_mb:"Téléchargement… <b>{mb} MB</b> — restez sur cette page.",dl_saved_btn:"✓ Enregistré — télécharger à nouveau",dl_saved_html:"✅ <b>Téléchargement terminé !</b> Fichier : <b>{file}</b> — vérifiez votre dossier Téléchargements / Galerie.<br>Si votre navigateur demande une autorisation en bas, touchez <b>Autoriser / Télécharger</b> : c’est son contrôle de sécurité, généralement une seule fois.",
+    dl_fail_html:"⚠️ Ce fichier n’a pas pu être téléchargé directement (réseau/CORS bloqué). Touchez à nouveau le bouton ; si cela échoue encore, en dernier recours <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">touchez ici pour ouvrir le fichier</a>, puis utilisez le menu ⋮ / appui long et choisissez <b>Télécharger</b>.",stat_long:"{v} de durée",stat_views:"{v} vues",
+    stat_likes:"{v} j’aime",stat_comments:"{v} commentaires",stat_shares:"{v} partages",
+    creator_default:"Créateur TikTok",video_default:"Vidéo TikTok",opt_hd:"Télécharger HD",
+    opt_sd:"Télécharger SD",opt_video:"Télécharger la vidéo",opt_mp3:"Télécharger l’audio MP3",
+    no_watermark:"sans filigrane",bg_music:"musique de fond",photo_alt:"Photo TikTok {n} — touchez pour télécharger en pleine taille",
+    cover_alt:"Couverture de la vidéo TikTok",avatar_alt:"Photo de profil du créateur TikTok"
+  },
+  de:{
+    doc_title:"TokSave - TikTok-Videos ohne Wasserzeichen herunterladen HD kostenlos",nav_how:"Anleitung",nav_features:"Funktionen",
+    nav_faq:"FAQ",lang_label:"Sprache",theme_light:"Hell",
+    theme_dark:"Dunkel",theme_to_light:"Zum hellen Design wechseln",theme_to_dark:"Zum dunklen Design wechseln",
+    theme_title:"Dunkles / helles Design",hero_title:"TikTok-Videos herunterladen<br><span class=\"c\">Ohne</span> <span class=\"p\">Wasserzeichen</span>",hero_p:"TokSave ist ein kostenloser <strong>TikTok-Video-Downloader</strong>: Fügen Sie einen beliebigen TikTok-Link ein, um das <strong>TikTok-Video ohne Wasserzeichen</strong> in HD herunterzuladen. Sie können auch das MP3-Audio oder die Foto-Slideshow speichern — ohne App und ohne Anmeldung.",
+    hero_p2:"Kostenlos und schnell auf jedem Handy, Tablet oder Computer — weltweit.",placeholder:"TikTok-Link hier einfügen…  https://www.tiktok.com/@user/video/…",input_aria:"TikTok-Videolink",
+    paste:"Einfügen",pasting:"Wird eingefügt…",pasted:"✓ Eingefügt",
+    download_video:"Video herunterladen",fetching:"Video wird gesucht…",tool_note:"Funktioniert mit tiktok.com-, vt.tiktok.com- und vm.tiktok.com-Links · HD-Video · MP3-Audio · Foto-Slideshows",
+    preview_show:"Vorschau",preview_hide:"Vorschau ausblenden",preview_small:"Video vor dem Herunterladen ansehen",
+    preview_note:"Dies ist nur zum Ansehen — wenn es Ihnen gefällt, laden Sie HD / SD / MP3 mit den Schaltflächen unten herunter.",save_hint:"Tippen Sie auf eine Download-Schaltfläche und die Datei wird <b>direkt</b> auf Ihrem Gerät gespeichert — keine neue Seite.",save_hint_video:"Tippen Sie zuerst auf <b>▶ Vorschau</b>, um das Video anzusehen; dann laden die HD-/SD-/MP3-Schaltflächen die Datei <b>direkt</b> herunter — keine neue Seite, keine zusätzliche Berechtigung. Wenn Ihr Browser fragt, tippen Sie auf <b>Erlauben / Herunterladen</b>; das ist eine einmalige Sicherheitsprüfung.",
+    save_hint_photo:"Tippen Sie auf ein Foto, um es direkt in voller Größe herunterzuladen.",again:"Weiteres Video herunterladen",ad_native:"Werbung · Native Banner",
+    ad_direct:"Werbung · Direct Link",ad_728:"Werbung · 728×90",ad_300:"Werbung · 300×250",
+    ad_160300:"Werbung · 160×300",ad_468:"Werbung · 468×60",ad_160600:"Werbung · 160×600",
+    ad_space_native:"<b>Werbefläche — Native Banner</b><br>Ihre Anzeige könnte hier stehen",ad_space_728:"<b>Werbefläche — 728×90</b><br>Ihre Anzeige könnte hier stehen",ad_space_300:"<b>Werbefläche — 300×250</b><br>Ihre Anzeige könnte hier stehen",
+    ad_space_160300:"<b>Werbefläche<br>160×300</b><br>Ihre Anzeige könnte hier stehen",ad_space_468:"<b>Werbefläche — 468×60</b> · Ihre Anzeige könnte hier stehen",ad_space_160600:"<b>Werbefläche<br>160×600</b><br>Ihre Anzeige könnte hier stehen",
+    ad_space_320:"<b>Werbefläche — 320×50</b> · Ihre Anzeige könnte hier stehen",direct_link_text:"Gesponsert — Angebot ansehen",close_ad:"Werbung schließen",
+    how_h2:"So laden Sie ein TikTok-Video ohne Wasserzeichen herunter",how_sub:"Drei Tipps. Keine App, keine Anmeldung.",step1_h:"Link kopieren",
+    step1_p:"Öffnen Sie TikTok, tippen Sie beim Video auf <b>Teilen</b> und dann auf <b>Link kopieren</b>.",step2_h:"Hier einfügen",step2_p:"Fügen Sie den Link oben ein und drücken Sie <b>Video herunterladen</b>.",
+    step3_h:"In HD speichern",step3_p:"Wählen Sie <b>HD ohne Wasserzeichen</b>, die normale Version oder nur den <b>MP3</b>-Ton.",feat_h2:"Warum diesen TikTok-Downloader nutzen?",
+    feat_sub:"Schnell auf jedem Handy, selbst bei langsamen mobilen Daten.",feat1_h:"HD, ohne Wasserzeichen",feat1_p:"Saubere Originalqualität — kein TikTok-Logo auf Ihrem gespeicherten Video.",
+    feat2_h:"MP3-Audio herunterladen",feat2_p:"Speichern Sie nur den Song oder Ton eines TikToks als MP3-Datei.",feat3_h:"Auch Foto-Slideshows",
+    feat3_p:"Foto-Beiträge? Laden Sie jedes Bild in voller Größe mit einem Tipp herunter.",feat4_h:"Kostenlos",feat4_p:"Kein Konto, keine App. Funktioniert auf Android, iPhone und Computer.",
+    faq_h2:"TikTok-Downloader — häufige Fragen",faq_sub:"Kurze Antworten zum Herunterladen von TikTok-Videos mit TokSave.",faq1_q:"Wie lade ich ein TikTok-Video ohne Wasserzeichen herunter?",
+    faq1_a:"Kopieren Sie den Link aus dem Teilen-Menü von TikTok, fügen Sie ihn oben auf dieser Seite ein, drücken Sie „Video herunterladen“ und wählen Sie dann „HD herunterladen — ohne Wasserzeichen“. Die saubere HD-Datei wird direkt auf Ihrem Gerät gespeichert.",faq2_q:"Ist TokSave kostenlos? Brauche ich ein Konto?",faq2_a:"Ja, es ist komplett kostenlos. Keine Anmeldung, keine App, und es funktioniert in jedem Browser auf Android, iPhone, Tablet oder Computer.",
+    faq3_q:"Kann ich nur die Musik / MP3 herunterladen?",faq3_a:"Ja. Wählen Sie nach dem Einfügen eines Links „MP3-Audio herunterladen“ und Sie erhalten nur den Ton des Videos als MP3-Datei.",faq4_q:"Wohin geht das heruntergeladene Video?",
+    faq4_a:"Auf Android landet es im Downloads-Ordner und erscheint meist in der Galerie. Auf dem iPhone öffnen Sie die Dateien-App → Downloads oder speichern es von dort in Fotos. Der Download startet direkt auf dieser Seite.",faq5_q:"Warum hat mein Link nicht funktioniert?",faq5_a:"Stellen Sie sicher, dass Sie den vollständigen Link über Teilen → Link kopieren kopiert haben und das Video öffentlich ist. Private, gelöschte oder regional gesperrte Videos können nicht geladen werden. Kopieren Sie den Link erneut und versuchen Sie es noch einmal.",
+    faq6_q:"Kann ich TikTok-Foto-Slideshows herunterladen?",faq6_a:"Ja — fügen Sie den Link eines Foto-Beitrags ein und TokSave zeigt jedes Bild, damit Sie es in voller Größe speichern können, zusammen mit der Hintergrundmusik als MP3.",faq7_q:"Funktioniert es auf iPhone und Android?",
+    faq7_a:"Ja. TokSave läuft in Ihrem Browser, also auf Android, iPhone, Tablet und Computer — nichts zu installieren.",owner_summary:"Für den Website-Inhaber — Adsterra-Werbeanleitung (alle Formate)",footer1:"Kostenloser TikTok-Video-Downloader — HD ohne Wasserzeichen, MP3-Audio, Foto-Slideshows.",
+    footer2:"TokSave ist nicht mit TikTok oder ByteDance verbunden.",err_empty:"Fügen Sie zuerst einen TikTok-Link ein. TikTok öffnen → Teilen → Link kopieren, dann hier einfügen.",err_not_tiktok:"Das sieht nicht nach einem TikTok-Link aus. Bitte fügen Sie einen tiktok.com-, vt.tiktok.com- oder vm.tiktok.com-Link ein.",
+    err_fetch:"Dieses Video konnte nicht geladen werden. Es ist möglicherweise privat, gelöscht oder regional gesperrt. Kopieren Sie den Link erneut von TikTok (Teilen → Link kopieren) und versuchen Sie es noch einmal.",paste_empty_btn:"Leer!",paste_tap_box:"👇 Feld antippen",
+    paste_hint_html:"👆 <b>Halten Sie jetzt das Feld oben gedrückt</b> und tippen Sie dann auf <b>Einfügen</b>.<br>Sobald der Link da ist, suchen wir das Video automatisch — nichts weiter antippen.<br><span style=\"opacity:.85\">Ihr Browser lässt die Schaltfläche die Zwischenablage nicht direkt lesen.</span>",clipboard_empty_html:"Ihre Zwischenablage ist leer — kopieren Sie zuerst einen TikTok-Link mit <b>Teilen → Link kopieren</b> und tippen Sie dann erneut auf <b>Einfügen</b>.",dl_downloading:"Wird heruntergeladen… {pct}%",
+    dl_downloading_mb:"Wird heruntergeladen… {mb} MB",dl_wait:"Wird heruntergeladen, bitte warten…",dl_progress:"Wird heruntergeladen… <b>{pct}%</b> ({mb} MB) — bleiben Sie auf dieser Seite.",
+    dl_progress_mb:"Wird heruntergeladen… <b>{mb} MB</b> — bleiben Sie auf dieser Seite.",dl_saved_btn:"✓ Gespeichert — erneut herunterladen",dl_saved_html:"✅ <b>Download abgeschlossen!</b> Datei: <b>{file}</b> — prüfen Sie Ihren Downloads-Ordner / die Galerie.<br>Wenn Ihr Browser unten um Erlaubnis bittet, tippen Sie auf <b>Erlauben / Herunterladen</b> — das ist seine Sicherheitsprüfung, meist nur einmal.",
+    dl_fail_html:"⚠️ Diese Datei konnte nicht direkt heruntergeladen werden (Netzwerk/CORS blockiert). Tippen Sie erneut auf die Schaltfläche; falls es weiter fehlschlägt, <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">tippen Sie hier, um die Datei zu öffnen</a>, und wählen Sie über das ⋮-Menü / langes Drücken <b>Herunterladen</b>.",stat_long:"{v} lang",stat_views:"{v} Aufrufe",
+    stat_likes:"{v} Likes",stat_comments:"{v} Kommentare",stat_shares:"{v} Shares",
+    creator_default:"TikTok-Creator",video_default:"TikTok-Video",opt_hd:"HD herunterladen",
+    opt_sd:"SD herunterladen",opt_video:"Video herunterladen",opt_mp3:"MP3-Audio herunterladen",
+    no_watermark:"ohne Wasserzeichen",bg_music:"Hintergrundmusik",photo_alt:"TikTok-Foto {n} — antippen, um in voller Größe herunterzuladen",
+    cover_alt:"TikTok-Video-Cover",avatar_alt:"Profilbild des TikTok-Creators"
+  },
+  ru:{
+    doc_title:"TokSave - Скачать видео TikTok без водяного знака HD бесплатно",nav_how:"Как пользоваться",nav_features:"Возможности",
+    nav_faq:"Вопросы",lang_label:"Язык",theme_light:"Светлая",
+    theme_dark:"Тёмная",theme_to_light:"Переключить на светлую тему",theme_to_dark:"Переключить на тёмную тему",
+    theme_title:"Тёмная / светлая тема",hero_title:"Скачать видео TikTok<br><span class=\"c\">Без</span> <span class=\"p\">водяного знака</span>",hero_p:"TokSave — бесплатный <strong>загрузчик видео TikTok</strong>: вставьте любую ссылку TikTok, чтобы <strong>скачать видео TikTok без водяного знака</strong> в HD. Также можно сохранить MP3-аудио или фотоподборку — без приложения и регистрации.",
+    hero_p2:"Бесплатно и быстро на любом телефоне, планшете или компьютере — по всему миру.",placeholder:"Вставьте сюда ссылку TikTok…  https://www.tiktok.com/@user/video/…",input_aria:"Ссылка на видео TikTok",
+    paste:"Вставить",pasting:"Вставляем…",pasted:"✓ Вставлено",
+    download_video:"Скачать видео",fetching:"Ищем видео…",tool_note:"Работает со ссылками tiktok.com, vt.tiktok.com и vm.tiktok.com · HD-видео · MP3-аудио · Фотоподборки",
+    preview_show:"Предпросмотр",preview_hide:"Скрыть предпросмотр",preview_small:"Посмотрите видео перед скачиванием",
+    preview_note:"Это только для просмотра — если понравится, скачайте HD / SD / MP3 кнопками ниже.",save_hint:"Нажмите кнопку скачивания, и файл сохранится <b>напрямую</b> на вашем устройстве — без новой страницы.",save_hint_video:"Сначала нажмите <b>▶ Предпросмотр</b>, чтобы посмотреть видео, затем кнопки HD / SD / MP3 скачают файл <b>напрямую</b> — без новой страницы и лишних разрешений. Если браузер спросит, нажмите <b>Разрешить / Скачать</b>; это разовая проверка безопасности.",
+    save_hint_photo:"Нажмите на любое фото, чтобы скачать его напрямую в полном размере.",again:"Скачать другое видео",ad_native:"Реклама · Native Banner",
+    ad_direct:"Реклама · Direct Link",ad_728:"Реклама · 728×90",ad_300:"Реклама · 300×250",
+    ad_160300:"Реклама · 160×300",ad_468:"Реклама · 468×60",ad_160600:"Реклама · 160×600",
+    ad_space_native:"<b>Рекламное место — Native Banner</b><br>Здесь может быть ваша реклама",ad_space_728:"<b>Рекламное место — 728×90</b><br>Здесь может быть ваша реклама",ad_space_300:"<b>Рекламное место — 300×250</b><br>Здесь может быть ваша реклама",
+    ad_space_160300:"<b>Рекламное место<br>160×300</b><br>Здесь может быть ваша реклама",ad_space_468:"<b>Рекламное место — 468×60</b> · Здесь может быть ваша реклама",ad_space_160600:"<b>Рекламное место<br>160×600</b><br>Здесь может быть ваша реклама",
+    ad_space_320:"<b>Рекламное место — 320×50</b> · Здесь может быть ваша реклама",direct_link_text:"Спонсор — посмотреть предложение",close_ad:"Закрыть рекламу",
+    how_h2:"Как скачать видео TikTok без водяного знака",how_sub:"Три нажатия. Без приложения и регистрации.",step1_h:"Скопируйте ссылку",
+    step1_p:"Откройте TikTok, нажмите <b>Поделиться</b> у видео, затем <b>Копировать ссылку</b>.",step2_h:"Вставьте сюда",step2_p:"Вставьте ссылку в поле выше и нажмите <b>Скачать видео</b>.",
+    step3_h:"Сохраните в HD",step3_p:"Выберите <b>HD без водяного знака</b>, обычную версию или только звук <b>MP3</b>.",feat_h2:"Почему стоит использовать этот загрузчик TikTok?",
+    feat_sub:"Быстро работает на любом телефоне, даже при медленном мобильном интернете.",feat1_h:"HD, без водяного знака",feat1_p:"Чистое исходное качество — без логотипа TikTok на сохранённом видео.",
+    feat2_h:"Скачивание MP3-аудио",feat2_p:"Сохраняйте только песню или звук из любого TikTok в виде MP3-файла.",feat3_h:"Фотоподборки тоже",
+    feat3_p:"Фото-публикации? Скачивайте каждое изображение в полном размере одним нажатием.",feat4_h:"Бесплатно",feat4_p:"Без аккаунта и приложения. Работает на Android, iPhone и компьютере.",
+    faq_h2:"Загрузчик TikTok — частые вопросы",faq_sub:"Краткие ответы о скачивании видео TikTok с TokSave.",faq1_q:"Как скачать видео TikTok без водяного знака?",
+    faq1_a:"Скопируйте ссылку из меню «Поделиться» в TikTok, вставьте её в поле вверху этой страницы, нажмите «Скачать видео», затем выберите «Скачать HD — без водяного знака». Чистый HD-файл сохранится прямо на вашем устройстве.",faq2_q:"TokSave бесплатный? Нужен ли аккаунт?",faq2_a:"Да, полностью бесплатный. Без регистрации и приложения, работает в любом браузере на Android, iPhone, планшете или компьютере.",
+    faq3_q:"Можно ли скачать только музыку / MP3?",faq3_a:"Да. После вставки ссылки выберите «Скачать MP3-аудио», и вы получите только звук из видео в виде MP3-файла.",faq4_q:"Куда сохраняется скачанное видео?",
+    faq4_a:"На Android — в папку «Загрузки», обычно появляется в галерее. На iPhone откройте приложение «Файлы» → «Загрузки» или сохраните оттуда в «Фото». Скачивание начинается прямо на этой странице.",faq5_q:"Почему моя ссылка не сработала?",faq5_a:"Убедитесь, что вы скопировали полную ссылку через «Поделиться» → «Копировать ссылку» и что видео публичное. Приватные, удалённые или заблокированные по региону видео получить нельзя. Скопируйте ссылку ещё раз и попробуйте снова.",
+    faq6_q:"Можно ли скачивать фотоподборки TikTok?",faq6_a:"Да — вставьте ссылку на фото-публикацию, и TokSave покажет каждое изображение, чтобы сохранить его в полном размере, вместе с фоновой музыкой в MP3.",faq7_q:"Работает ли на iPhone и Android?",
+    faq7_a:"Да. TokSave работает в браузере, поэтому на Android, iPhone, планшете и компьютере — устанавливать ничего не нужно.",owner_summary:"Для владельца сайта — руководство по рекламе Adsterra (все форматы)",footer1:"Бесплатный загрузчик видео TikTok — HD без водяного знака, MP3-аудио, фотоподборки.",
+    footer2:"TokSave не связан с TikTok или ByteDance.",err_empty:"Сначала вставьте ссылку TikTok. Откройте TikTok → Поделиться → Копировать ссылку, затем вставьте сюда.",err_not_tiktok:"Это не похоже на ссылку TikTok. Вставьте ссылку tiktok.com, vt.tiktok.com или vm.tiktok.com.",
+    err_fetch:"Не удалось получить это видео. Возможно, оно приватное, удалённое или заблокировано по региону. Скопируйте ссылку ещё раз из TikTok (Поделиться → Копировать ссылку) и попробуйте снова.",paste_empty_btn:"Пусто!",paste_tap_box:"👇 Нажмите на поле",
+    paste_hint_html:"👆 <b>Теперь нажмите и удерживайте поле выше</b>, затем нажмите <b>Вставить</b>.<br>Как только ссылка появится, мы автоматически начнём искать видео — больше ничего нажимать не нужно.<br><span style=\"opacity:.85\">Ваш браузер не позволяет кнопке читать буфер обмена напрямую.</span>",clipboard_empty_html:"Ваш буфер обмена пуст — сначала скопируйте ссылку TikTok через <b>Поделиться → Копировать ссылку</b>, затем снова нажмите <b>Вставить</b>.",dl_downloading:"Загрузка… {pct}%",
+    dl_downloading_mb:"Загрузка… {mb} MB",dl_wait:"Загрузка, подождите…",dl_progress:"Загрузка… <b>{pct}%</b> ({mb} MB) — оставайтесь на этой странице.",
+    dl_progress_mb:"Загрузка… <b>{mb} MB</b> — оставайтесь на этой странице.",dl_saved_btn:"✓ Сохранено — скачать снова",dl_saved_html:"✅ <b>Загрузка завершена!</b> Файл: <b>{file}</b> — проверьте папку «Загрузки» / галерею.<br>Если браузер внизу попросит разрешение, нажмите <b>Разрешить / Скачать</b> — это его проверка безопасности, обычно только один раз.",
+    dl_fail_html:"⚠️ Этот файл не удалось скачать напрямую (сеть/CORS заблокировала). Нажмите кнопку ещё раз; если не поможет, в крайнем случае <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">нажмите здесь, чтобы открыть файл</a>, затем через меню ⋮ / долгое нажатие выберите <b>Скачать</b>.",stat_long:"{v} длительность",stat_views:"{v} просмотров",
+    stat_likes:"{v} лайков",stat_comments:"{v} комментариев",stat_shares:"{v} поделились",
+    creator_default:"Автор TikTok",video_default:"Видео TikTok",opt_hd:"Скачать HD",
+    opt_sd:"Скачать SD",opt_video:"Скачать видео",opt_mp3:"Скачать MP3-аудио",
+    no_watermark:"без водяного знака",bg_music:"фоновая музыка",photo_alt:"Фото TikTok {n} — нажмите, чтобы скачать в полном размере",
+    cover_alt:"Обложка видео TikTok",avatar_alt:"Фото профиля автора TikTok"
+  },
+  tr:{
+    doc_title:"TokSave - Filigransız TikTok Video İndirici HD Ücretsiz",nav_how:"Nasıl kullanılır",nav_features:"Özellikler",
+    nav_faq:"SSS",lang_label:"Dil",theme_light:"Açık",
+    theme_dark:"Koyu",theme_to_light:"Açık temaya geç",theme_to_dark:"Koyu temaya geç",
+    theme_title:"Koyu / açık tema",hero_title:"TikTok Video İndirici<br><span class=\"c\">Filigransız</span> <span class=\"p\">HD İndir</span>",hero_p:"TokSave ücretsiz bir <strong>TikTok video indiricisidir</strong>: herhangi bir TikTok bağlantısını yapıştırın ve <strong>filigransız TikTok videosunu</strong> HD indirin. MP3 sesini veya fotoğraf slaytını da alabilirsiniz — uygulama ve kayıt yok.",
+    hero_p2:"Her telefonda, tablette veya bilgisayarda ücretsiz ve hızlı — dünya çapında çalışır.",placeholder:"TikTok bağlantısını buraya yapıştırın…  https://www.tiktok.com/@user/video/…",input_aria:"TikTok video bağlantısı",
+    paste:"Yapıştır",pasting:"Yapıştırılıyor…",pasted:"✓ Yapıştırıldı",
+    download_video:"Videoyu İndir",fetching:"Video aranıyor…",tool_note:"tiktok.com, vt.tiktok.com ve vm.tiktok.com bağlantılarıyla çalışır · HD video · MP3 ses · Fotoğraf slaytları",
+    preview_show:"Önizleme",preview_hide:"Önizlemeyi gizle",preview_small:"İndirmeden önce videoyu izleyin",
+    preview_note:"Bu yalnızca izlemek içindir — beğenirseniz aşağıdaki düğmelerle HD / SD / MP3 indirin.",save_hint:"Bir indirme düğmesine dokunun, dosya <b>doğrudan</b> cihazınıza kaydedilsin — yeni sayfa yok.",save_hint_video:"Önce videoyu izlemek için <b>▶ Önizleme</b>ye dokunun, sonra HD / SD / MP3 düğmeleri dosyayı <b>doğrudan</b> indirir — yeni sayfa veya ek izin yok. Tarayıcınız sorarsa <b>İzin Ver / İndir</b>e dokunun; bu tek seferlik güvenlik kontrolüdür.",
+    save_hint_photo:"Tam boyutta doğrudan indirmek için herhangi bir fotoğrafa dokunun.",again:"Başka video indir",ad_native:"Reklam · Native Banner",
+    ad_direct:"Reklam · Direct Link",ad_728:"Reklam · 728×90",ad_300:"Reklam · 300×250",
+    ad_160300:"Reklam · 160×300",ad_468:"Reklam · 468×60",ad_160600:"Reklam · 160×600",
+    ad_space_native:"<b>Reklam alanı — Native Banner</b><br>Reklamınız burada olabilir",ad_space_728:"<b>Reklam alanı — 728×90</b><br>Reklamınız burada olabilir",ad_space_300:"<b>Reklam alanı — 300×250</b><br>Reklamınız burada olabilir",
+    ad_space_160300:"<b>Reklam alanı<br>160×300</b><br>Reklamınız burada olabilir",ad_space_468:"<b>Reklam alanı — 468×60</b> · Reklamınız burada olabilir",ad_space_160600:"<b>Reklam alanı<br>160×600</b><br>Reklamınız burada olabilir",
+    ad_space_320:"<b>Reklam alanı — 320×50</b> · Reklamınız burada olabilir",direct_link_text:"Sponsorlu — bu teklife bakın",close_ad:"Reklamı kapat",
+    how_h2:"Filigransız TikTok videosu nasıl indirilir",how_sub:"Üç dokunuş. Uygulama kurmak veya kayıt olmak yok.",step1_h:"Bağlantıyı kopyalayın",
+    step1_p:"TikTok’u açın, videoda <b>Paylaş</b>a, sonra <b>Bağlantıyı kopyala</b>ya dokunun.",step2_h:"Buraya yapıştırın",step2_p:"Bağlantıyı yukarıdaki kutuya yapıştırıp <b>Videoyu İndir</b>e basın.",
+    step3_h:"HD kaydedin",step3_p:"<b>Filigransız HD</b>, normal sürüm veya yalnızca <b>MP3</b> sesi seçin.",feat_h2:"Neden bu TikTok indiricisini kullanmalısınız?",
+    feat_sub:"Yavaş mobil veride bile her telefonda hızlı çalışacak şekilde yapıldı.",feat1_h:"HD, filigransız",feat1_p:"Temiz orijinal kalite — kaydedilen videonuzda TikTok logosu yok.",
+    feat2_h:"MP3 ses indirme",feat2_p:"Herhangi bir TikTok’tan yalnızca şarkıyı veya sesi MP3 dosyası olarak kaydedin.",feat3_h:"Fotoğraf slaytları da",
+    feat3_p:"Fotoğraf gönderisi mi? Her resmi tam boyutta tek dokunuşla indirin.",feat4_h:"Ücretsiz",feat4_p:"Hesap veya uygulama yok. Android, iPhone ve bilgisayarda çalışır.",
+    faq_h2:"TikTok indirici — sık sorulan sorular",faq_sub:"TokSave ile TikTok videoları indirme hakkında kısa yanıtlar.",faq1_q:"Filigransız TikTok videosu nasıl indiririm?",
+    faq1_a:"TikTok’un Paylaş menüsünden video bağlantısını kopyalayın, bu sayfanın üstündeki kutuya yapıştırın, Videoyu İndir’e basın, sonra “HD İndir — Filigransız”ı seçin. Temiz HD dosyası doğrudan cihazınıza kaydedilir.",faq2_q:"TokSave ücretsiz mi? Hesap gerekiyor mu?",faq2_a:"Evet, tamamen ücretsizdir. Kayıt veya uygulama yok ve Android, iPhone, tablet veya bilgisayarda her tarayıcıda çalışır.",
+    faq3_q:"Yalnızca müziği / MP3’ü indirebilir miyim?",faq3_a:"Evet. Bağlantıyı yapıştırdıktan sonra “MP3 Ses İndir”i seçin, videonun yalnızca sesini MP3 dosyası olarak alırsınız.",faq4_q:"İndirilen video nereye gider?",
+    faq4_a:"Android’de İndirilenler klasörüne gider ve genellikle Galeri’de görünür. iPhone’da Dosyalar uygulaması → İndirilenler’i açın veya oradan Fotoğraflar’a kaydedin. İndirme doğrudan bu sayfada başlar.",faq5_q:"Bağlantım neden çalışmadı?",faq5_a:"Paylaş → Bağlantıyı kopyala ile tam bağlantıyı kopyaladığınızdan ve videonun herkese açık olduğundan emin olun. Gizli, silinmiş veya bölge kilitli videolar alınamaz. Bağlantıyı tekrar kopyalayıp yeniden deneyin.",
+    faq6_q:"TikTok fotoğraf slaytlarını indirebilir miyim?",faq6_a:"Evet — fotoğraf gönderisinin bağlantısını yapıştırın, TokSave her resmi tam boyutta kaydetmeniz için gösterir, arka plan müziği de MP3 olarak gelir.",faq7_q:"iPhone ve Android’de çalışıyor mu?",
+    faq7_a:"Evet. TokSave tarayıcınızda çalışır, bu yüzden Android, iPhone, tablet ve bilgisayarda çalışır — kurulacak bir şey yok.",owner_summary:"Site sahibi için — Adsterra reklam kurulum kılavuzu (tüm formatlar)",footer1:"Ücretsiz TikTok video indirici — filigransız HD, MP3 ses, fotoğraf slaytları.",
+    footer2:"TokSave, TikTok veya ByteDance ile bağlantılı değildir.",err_empty:"Önce bir TikTok bağlantısı yapıştırın. TikTok’u açın → Paylaş → Bağlantıyı kopyala, sonra buraya yapıştırın.",err_not_tiktok:"Bu bir TikTok bağlantısına benzemiyor. Lütfen tiktok.com, vt.tiktok.com veya vm.tiktok.com bağlantısı yapıştırın.",
+    err_fetch:"O video alınamadı. Gizli, silinmiş veya bölge kilitli olabilir. Bağlantıyı TikTok’tan tekrar kopyalayın (Paylaş → Bağlantıyı kopyala) ve yeniden deneyin.",paste_empty_btn:"Boş!",paste_tap_box:"👇 Kutuya dokunun",
+    paste_hint_html:"👆 <b>Şimdi yukarıdaki kutuya uzun basın</b> (basılı tutun), sonra <b>Yapıştır</b>a dokunun.<br>Bağlantı gelir gelmez videoyu otomatik aramaya başlarız — başka bir şeye dokunmanıza gerek yok.<br><span style=\"opacity:.85\">Tarayıcınız düğmenin panoyu doğrudan okumasına izin vermiyor.</span>",clipboard_empty_html:"Pano boş — önce TikTok’tan <b>Paylaş → Bağlantıyı kopyala</b> ile bir bağlantı kopyalayın, sonra tekrar <b>Yapıştır</b>a dokunun.",dl_downloading:"İndiriliyor… {pct}%",
+    dl_downloading_mb:"İndiriliyor… {mb} MB",dl_wait:"İndiriliyor, lütfen bekleyin…",dl_progress:"İndiriliyor… <b>{pct}%</b> ({mb} MB) — bu sayfada kalın.",
+    dl_progress_mb:"İndiriliyor… <b>{mb} MB</b> — bu sayfada kalın.",dl_saved_btn:"✓ Kaydedildi — tekrar indir",dl_saved_html:"✅ <b>İndirme tamamlandı!</b> Dosya: <b>{file}</b> — İndirilenler klasörünüzü / Galeriyi kontrol edin.<br>Tarayıcınız altta izin isterse <b>İzin Ver / İndir</b>e dokunun — bu onun güvenlik kontrolüdür, genellikle yalnızca bir kez.",
+    dl_fail_html:"⚠️ Bu dosya doğrudan indirilemedi (ağ/CORS engelledi). Düğmeye tekrar dokunun; hâlâ başarısız olursa son çare olarak <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">dosyayı açmak için buraya dokunun</a>, sonra ⋮ menüsünü / uzun basmayı kullanıp <b>İndir</b>i seçin.",stat_long:"{v} uzunluk",stat_views:"{v} görüntülenme",
+    stat_likes:"{v} beğeni",stat_comments:"{v} yorum",stat_shares:"{v} paylaşım",
+    creator_default:"TikTok içerik üreticisi",video_default:"TikTok videosu",opt_hd:"HD İndir",
+    opt_sd:"SD İndir",opt_video:"Videoyu İndir",opt_mp3:"MP3 Ses İndir",
+    no_watermark:"filigransız",bg_music:"arka plan müziği",photo_alt:"TikTok fotoğrafı {n} — tam boyutta indirmek için dokunun",
+    cover_alt:"TikTok video kapağı",avatar_alt:"TikTok içerik üreticisinin profil fotoğrafı"
+  },
+  vi:{
+    doc_title:"TokSave - Tải video TikTok không logo HD miễn phí",nav_how:"Cách dùng",nav_features:"Tính năng",
+    nav_faq:"Hỏi đáp",lang_label:"Ngôn ngữ",theme_light:"Sáng",
+    theme_dark:"Tối",theme_to_light:"Chuyển sang giao diện sáng",theme_to_dark:"Chuyển sang giao diện tối",
+    theme_title:"Giao diện tối / sáng",hero_title:"Tải video TikTok<br><span class=\"c\">Không</span> <span class=\"p\">logo</span>",hero_p:"TokSave là <strong>trình tải video TikTok</strong> miễn phí: dán bất kỳ liên kết TikTok nào để <strong>tải video TikTok không logo</strong> ở chất lượng HD. Bạn cũng có thể lấy âm thanh MP3 hoặc trình chiếu ảnh — không cần ứng dụng hay đăng ký.",
+    hero_p2:"Miễn phí và nhanh trên mọi điện thoại, máy tính bảng hoặc máy tính — trên toàn thế giới.",placeholder:"Dán liên kết TikTok vào đây…  https://www.tiktok.com/@user/video/…",input_aria:"Liên kết video TikTok",
+    paste:"Dán",pasting:"Đang dán…",pasted:"✓ Đã dán",
+    download_video:"Tải video",fetching:"Đang tìm video…",tool_note:"Hoạt động với liên kết tiktok.com, vt.tiktok.com và vm.tiktok.com · Video HD · Âm thanh MP3 · Trình chiếu ảnh",
+    preview_show:"Xem trước",preview_hide:"Ẩn xem trước",preview_small:"Xem video trước khi tải xuống",
+    preview_note:"Đây chỉ để xem — nếu bạn thích, hãy tải HD / SD / MP3 bằng các nút bên dưới.",save_hint:"Chạm nút tải xuống và tệp sẽ lưu <b>trực tiếp</b> vào thiết bị của bạn — không mở trang mới.",save_hint_video:"Trước tiên chạm <b>▶ Xem trước</b> để xem video, sau đó các nút HD / SD / MP3 sẽ tải tệp <b>trực tiếp</b> — không trang mới, không cần thêm quyền. Nếu trình duyệt hỏi, hãy chạm <b>Cho phép / Tải xuống</b>; đó là kiểm tra bảo mật một lần.",
+    save_hint_photo:"Chạm bất kỳ ảnh nào để tải trực tiếp ở kích thước đầy đủ.",again:"Tải video khác",ad_native:"Quảng cáo · Native Banner",
+    ad_direct:"Quảng cáo · Direct Link",ad_728:"Quảng cáo · 728×90",ad_300:"Quảng cáo · 300×250",
+    ad_160300:"Quảng cáo · 160×300",ad_468:"Quảng cáo · 468×60",ad_160600:"Quảng cáo · 160×600",
+    ad_space_native:"<b>Không gian quảng cáo — Native Banner</b><br>Quảng cáo của bạn có thể ở đây",ad_space_728:"<b>Không gian quảng cáo — 728×90</b><br>Quảng cáo của bạn có thể ở đây",ad_space_300:"<b>Không gian quảng cáo — 300×250</b><br>Quảng cáo của bạn có thể ở đây",
+    ad_space_160300:"<b>Không gian quảng cáo<br>160×300</b><br>Quảng cáo của bạn có thể ở đây",ad_space_468:"<b>Không gian quảng cáo — 468×60</b> · Quảng cáo của bạn có thể ở đây",ad_space_160600:"<b>Không gian quảng cáo<br>160×600</b><br>Quảng cáo của bạn có thể ở đây",
+    ad_space_320:"<b>Không gian quảng cáo — 320×50</b> · Quảng cáo của bạn có thể ở đây",direct_link_text:"Được tài trợ — xem ưu đãi này",close_ad:"Đóng quảng cáo",
+    how_h2:"Cách tải video TikTok không logo",how_sub:"Ba lần chạm. Không cần cài ứng dụng hay đăng ký.",step1_h:"Sao chép liên kết",
+    step1_p:"Mở TikTok, chạm <b>Chia sẻ</b> trên video, rồi chạm <b>Sao chép liên kết</b>.",step2_h:"Dán vào đây",step2_p:"Dán liên kết vào ô phía trên và nhấn <b>Tải video</b>.",
+    step3_h:"Lưu ở HD",step3_p:"Chọn <b>HD không logo</b>, bản thường, hoặc chỉ âm thanh <b>MP3</b>.",feat_h2:"Vì sao dùng trình tải TikTok này?",
+    feat_sub:"Được tạo để nhanh trên mọi điện thoại, ngay cả với dữ liệu di động chậm.",feat1_h:"HD, không logo",feat1_p:"Chất lượng gốc sạch — không có logo TikTok trên video đã lưu.",
+    feat2_h:"Tải âm thanh MP3",feat2_p:"Chỉ lưu bài hát hoặc âm thanh từ bất kỳ TikTok nào dưới dạng tệp MP3.",feat3_h:"Cả trình chiếu ảnh",
+    feat3_p:"Bài đăng ảnh? Tải mọi hình ảnh ở kích thước đầy đủ, chỉ một lần chạm.",feat4_h:"Miễn phí",feat4_p:"Không tài khoản, không ứng dụng. Hoạt động trên Android, iPhone và máy tính.",
+    faq_h2:"Trình tải TikTok — câu hỏi thường gặp",faq_sub:"Câu trả lời nhanh về tải video TikTok bằng TokSave.",faq1_q:"Làm sao tải video TikTok không logo?",
+    faq1_a:"Sao chép liên kết video từ menu Chia sẻ của TikTok, dán vào ô ở đầu trang này, nhấn Tải video, rồi chọn “Tải HD — Không logo”. Tệp HD sạch sẽ lưu thẳng vào thiết bị của bạn.",faq2_q:"TokSave có miễn phí không? Có cần tài khoản không?",faq2_a:"Có, hoàn toàn miễn phí. Không đăng ký, không ứng dụng, và hoạt động trong mọi trình duyệt trên Android, iPhone, máy tính bảng hoặc máy tính.",
+    faq3_q:"Tôi có thể chỉ tải nhạc / MP3 không?",faq3_a:"Có. Sau khi dán liên kết, chọn “Tải âm thanh MP3” và bạn sẽ nhận chỉ âm thanh của video dưới dạng tệp MP3.",faq4_q:"Video đã tải đi đâu?",
+    faq4_a:"Trên Android, nó vào thư mục Tải xuống và thường xuất hiện trong Thư viện. Trên iPhone, mở ứng dụng Tệp → Tải xuống, hoặc lưu vào Ảnh từ đó. Việc tải bắt đầu trực tiếp trên trang này.",faq5_q:"Vì sao liên kết của tôi không hoạt động?",faq5_a:"Hãy chắc chắn bạn đã sao chép toàn bộ liên kết từ Chia sẻ → Sao chép liên kết và video là công khai. Video riêng tư, đã xóa hoặc bị khóa vùng không thể lấy được. Sao chép lại liên kết và thử lại.",
+    faq6_q:"Tôi có thể tải trình chiếu ảnh TikTok không?",faq6_a:"Có — dán liên kết bài đăng ảnh và TokSave sẽ hiển thị mọi hình ảnh để bạn lưu ở kích thước đầy đủ, cùng nhạc nền dạng MP3.",faq7_q:"Có hoạt động trên iPhone và Android không?",
+    faq7_a:"Có. TokSave chạy trong trình duyệt, nên hoạt động trên Android, iPhone, máy tính bảng và máy tính — không cần cài gì.",owner_summary:"Dành cho chủ trang — hướng dẫn quảng cáo Adsterra (mọi định dạng)",footer1:"Trình tải video TikTok miễn phí — HD không logo, âm thanh MP3, trình chiếu ảnh.",
+    footer2:"TokSave không liên kết với TikTok hay ByteDance.",err_empty:"Hãy dán liên kết TikTok trước. Mở TikTok → Chia sẻ → Sao chép liên kết, rồi dán vào đây.",err_not_tiktok:"Đó không giống liên kết TikTok. Hãy dán liên kết tiktok.com, vt.tiktok.com hoặc vm.tiktok.com.",
+    err_fetch:"Không thể lấy video đó. Nó có thể riêng tư, đã bị xóa hoặc bị khóa vùng. Sao chép lại liên kết từ TikTok (Chia sẻ → Sao chép liên kết) và thử lại.",paste_empty_btn:"Trống!",paste_tap_box:"👇 Chạm vào ô",
+    paste_hint_html:"👆 <b>Bây giờ nhấn giữ ô phía trên</b>, rồi chạm <b>Dán</b>.<br>Ngay khi liên kết đến, chúng tôi sẽ tự động tìm video — không cần chạm gì thêm.<br><span style=\"opacity:.85\">Trình duyệt của bạn không cho nút đọc trực tiếp bộ nhớ tạm.</span>",clipboard_empty_html:"Bộ nhớ tạm của bạn trống — trước tiên sao chép liên kết TikTok bằng <b>Chia sẻ → Sao chép liên kết</b>, rồi chạm <b>Dán</b> lần nữa.",dl_downloading:"Đang tải xuống… {pct}%",
+    dl_downloading_mb:"Đang tải xuống… {mb} MB",dl_wait:"Đang tải xuống, vui lòng chờ…",dl_progress:"Đang tải xuống… <b>{pct}%</b> ({mb} MB) — hãy ở lại trang này.",
+    dl_progress_mb:"Đang tải xuống… <b>{mb} MB</b> — hãy ở lại trang này.",dl_saved_btn:"✓ Đã lưu — tải lại",dl_saved_html:"✅ <b>Tải xuống hoàn tất!</b> Tệp: <b>{file}</b> — kiểm tra thư mục Tải xuống / Thư viện của bạn.<br>Nếu trình duyệt hỏi quyền ở phía dưới, hãy chạm <b>Cho phép / Tải xuống</b> — đó là kiểm tra bảo mật của nó, thường chỉ một lần.",
+    dl_fail_html:"⚠️ Tệp này không thể tải trực tiếp (mạng/CORS đã chặn). Chạm lại nút; nếu vẫn lỗi, cách cuối cùng là <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">chạm vào đây để mở tệp</a>, rồi dùng menu ⋮ / nhấn giữ và chọn <b>Tải xuống</b>.",stat_long:"{v} thời lượng",stat_views:"{v} lượt xem",
+    stat_likes:"{v} lượt thích",stat_comments:"{v} bình luận",stat_shares:"{v} lượt chia sẻ",
+    creator_default:"Nhà sáng tạo TikTok",video_default:"Video TikTok",opt_hd:"Tải HD",
+    opt_sd:"Tải SD",opt_video:"Tải video",opt_mp3:"Tải âm thanh MP3",
+    no_watermark:"không logo",bg_music:"nhạc nền",photo_alt:"Ảnh TikTok {n} — chạm để tải kích thước đầy đủ",
+    cover_alt:"Ảnh bìa video TikTok",avatar_alt:"Ảnh hồ sơ nhà sáng tạo TikTok"
+  },
+  th:{
+    doc_title:"TokSave - ดาวน์โหลดวิดีโอ TikTok ไม่มีลายน้ำ HD ฟรี",nav_how:"วิธีใช้",nav_features:"ฟีเจอร์",
+    nav_faq:"คำถามที่พบบ่อย",lang_label:"ภาษา",theme_light:"สว่าง",
+    theme_dark:"มืด",theme_to_light:"เปลี่ยนเป็นธีมสว่าง",theme_to_dark:"เปลี่ยนเป็นธีมมืด",
+    theme_title:"ธีมมืด / สว่าง",hero_title:"ดาวน์โหลดวิดีโอ TikTok<br><span class=\"c\">ไม่มี</span> <span class=\"p\">ลายน้ำ</span>",hero_p:"TokSave เป็น <strong>ตัวดาวน์โหลดวิดีโอ TikTok</strong> ฟรี: วางลิงก์ TikTok ใดก็ได้เพื่อ <strong>ดาวน์โหลดวิดีโอ TikTok ไม่มีลายน้ำ</strong> ใน HD คุณยังบันทึกเสียง MP3 หรือสไลด์โชว์รูปภาพได้ — ไม่ต้องใช้แอปหรือสมัคร",
+    hero_p2:"ฟรีและรวดเร็วบนโทรศัพท์ แท็บเล็ต หรือคอมพิวเตอร์ทุกเครื่อง — ทั่วโลก",placeholder:"วางลิงก์ TikTok ที่นี่…  https://www.tiktok.com/@user/video/…",input_aria:"ลิงก์วิดีโอ TikTok",
+    paste:"วาง",pasting:"กำลังวาง…",pasted:"✓ วางแล้ว",
+    download_video:"ดาวน์โหลดวิดีโอ",fetching:"กำลังค้นหาวิดีโอ…",tool_note:"ใช้ได้กับลิงก์ tiktok.com, vt.tiktok.com และ vm.tiktok.com · วิดีโอ HD · เสียง MP3 · สไลด์โชว์รูปภาพ",
+    preview_show:"ดูตัวอย่าง",preview_hide:"ซ่อนตัวอย่าง",preview_small:"ดูวิดีโอก่อนดาวน์โหลด",
+    preview_note:"นี่เป็นเพียงการดู — หากคุณชอบ ให้ดาวน์โหลด HD / SD / MP3 ด้วยปุ่มด้านล่าง",save_hint:"แตะปุ่มดาวน์โหลดและไฟล์จะบันทึก <b>โดยตรง</b> ลงอุปกรณ์ของคุณ — ไม่มีหน้าใหม่",save_hint_video:"แตะ <b>▶ ดูตัวอย่าง</b> ก่อนเพื่อดูวิดีโอ จากนั้นปุ่ม HD / SD / MP3 จะดาวน์โหลดไฟล์ <b>โดยตรง</b> — ไม่มีหน้าใหม่ ไม่ต้องขออนุญาตเพิ่ม หากเบราว์เซอร์ถาม ให้แตะ <b>อนุญาต / ดาวน์โหลด</b> นั่นเป็นการตรวจสอบความปลอดภัยครั้งเดียว",
+    save_hint_photo:"แตะรูปภาพใดก็ได้เพื่อดาวน์โหลดโดยตรงในขนาดเต็ม",again:"ดาวน์โหลดวิดีโออื่น",ad_native:"โฆษณา · Native Banner",
+    ad_direct:"โฆษณา · Direct Link",ad_728:"โฆษณา · 728×90",ad_300:"โฆษณา · 300×250",
+    ad_160300:"โฆษณา · 160×300",ad_468:"โฆษณา · 468×60",ad_160600:"โฆษณา · 160×600",
+    ad_space_native:"<b>พื้นที่โฆษณา — Native Banner</b><br>โฆษณาของคุณอาจอยู่ที่นี่",ad_space_728:"<b>พื้นที่โฆษณา — 728×90</b><br>โฆษณาของคุณอาจอยู่ที่นี่",ad_space_300:"<b>พื้นที่โฆษณา — 300×250</b><br>โฆษณาของคุณอาจอยู่ที่นี่",
+    ad_space_160300:"<b>พื้นที่โฆษณา<br>160×300</b><br>โฆษณาของคุณอาจอยู่ที่นี่",ad_space_468:"<b>พื้นที่โฆษณา — 468×60</b> · โฆษณาของคุณอาจอยู่ที่นี่",ad_space_160600:"<b>พื้นที่โฆษณา<br>160×600</b><br>โฆษณาของคุณอาจอยู่ที่นี่",
+    ad_space_320:"<b>พื้นที่โฆษณา — 320×50</b> · โฆษณาของคุณอาจอยู่ที่นี่",direct_link_text:"ได้รับการสนับสนุน — ดูข้อเสนอนี้",close_ad:"ปิดโฆษณา",
+    how_h2:"วิธีดาวน์โหลดวิดีโอ TikTok ไม่มีลายน้ำ",how_sub:"แตะสามครั้ง ไม่ต้องติดตั้งแอปหรือสมัคร",step1_h:"คัดลอกลิงก์",
+    step1_p:"เปิด TikTok แตะ <b>แชร์</b> บนวิดีโอ แล้วแตะ <b>คัดลอกลิงก์</b>",step2_h:"วางที่นี่",step2_p:"วางลิงก์ในช่องด้านบนแล้วกด <b>ดาวน์โหลดวิดีโอ</b>",
+    step3_h:"บันทึกเป็น HD",step3_p:"เลือก <b>HD ไม่มีลายน้ำ</b> เวอร์ชันปกติ หรือเฉพาะเสียง <b>MP3</b>",feat_h2:"ทำไมต้องใช้ตัวดาวน์โหลด TikTok นี้?",
+    feat_sub:"สร้างมาให้รวดเร็วบนโทรศัพท์ทุกเครื่อง แม้ใช้ข้อมูลมือถือช้า",feat1_h:"HD ไม่มีลายน้ำ",feat1_p:"คุณภาพต้นฉบับสะอาด — ไม่มีโลโก้ TikTok บนวิดีโอที่บันทึก",
+    feat2_h:"ดาวน์โหลดเสียง MP3",feat2_p:"บันทึกเฉพาะเพลงหรือเสียงจาก TikTok ใดก็ได้เป็นไฟล์ MP3",feat3_h:"สไลด์โชว์รูปภาพด้วย",
+    feat3_p:"โพสต์รูปภาพ? ดาวน์โหลดทุกภาพในขนาดเต็ม แตะครั้งเดียว",feat4_h:"ใช้ฟรี",feat4_p:"ไม่มีบัญชี ไม่มีแอป ใช้ได้บน Android, iPhone และคอมพิวเตอร์",
+    faq_h2:"ตัวดาวน์โหลด TikTok — คำถามที่พบบ่อย",faq_sub:"คำตอบสั้น ๆ เกี่ยวกับการดาวน์โหลดวิดีโอ TikTok ด้วย TokSave",faq1_q:"ฉันจะดาวน์โหลดวิดีโอ TikTok ไม่มีลายน้ำได้อย่างไร?",
+    faq1_a:"คัดลอกลิงก์วิดีโอจากเมนูแชร์ของ TikTok วางในช่องด้านบนของหน้านี้ กดดาวน์โหลดวิดีโอ แล้วเลือก “ดาวน์โหลด HD — ไม่มีลายน้ำ” ไฟล์ HD ที่สะอาดจะบันทึกลงอุปกรณ์ของคุณโดยตรง",faq2_q:"TokSave ฟรีไหม? ต้องมีบัญชีไหม?",faq2_a:"ใช่ ฟรีทั้งหมด ไม่ต้องสมัครหรือติดตั้งแอป และใช้ได้ในเบราว์เซอร์ใดก็ได้บน Android, iPhone, แท็บเล็ต หรือคอมพิวเตอร์",
+    faq3_q:"ฉันดาวน์โหลดเฉพาะเพลง / MP3 ได้ไหม?",faq3_a:"ได้ หลังจากวางลิงก์ เลือก “ดาวน์โหลดเสียง MP3” แล้วคุณจะได้เฉพาะเสียงจากวิดีโอเป็นไฟล์ MP3",faq4_q:"วิดีโอที่ดาวน์โหลดไปอยู่ที่ไหน?",
+    faq4_a:"บน Android จะอยู่ในโฟลเดอร์ดาวน์โหลดและมักปรากฏในแกลเลอรี บน iPhone เปิดแอปไฟล์ → ดาวน์โหลด หรือบันทึกไปยังรูปภาพจากที่นั่น การดาวน์โหลดเริ่มโดยตรงบนหน้านี้",faq5_q:"ทำไมลิงก์ของฉันใช้ไม่ได้?",faq5_a:"ตรวจสอบว่าคุณคัดลอกลิงก์เต็มจากแชร์ → คัดลอกลิงก์ และวิดีโอเป็นสาธารณะ วิดีโอส่วนตัว ถูกลบ หรือถูกล็อกภูมิภาคไม่สามารถดึงได้ คัดลอกลิงก์อีกครั้งแล้วลองใหม่",
+    faq6_q:"ฉันดาวน์โหลดสไลด์โชว์รูปภาพ TikTok ได้ไหม?",faq6_a:"ได้ — วางลิงก์โพสต์รูปภาพ แล้ว TokSave จะแสดงทุกภาพให้บันทึกในขนาดเต็ม พร้อมเพลงพื้นหลังเป็น MP3",faq7_q:"ใช้ได้บน iPhone และ Android ไหม?",
+    faq7_a:"ได้ TokSave ทำงานในเบราว์เซอร์ จึงใช้ได้บน Android, iPhone, แท็บเล็ต และคอมพิวเตอร์ — ไม่ต้องติดตั้งอะไร",owner_summary:"สำหรับเจ้าของเว็บไซต์ — คู่มือโฆษณา Adsterra (ทุกรูปแบบ)",footer1:"ตัวดาวน์โหลดวิดีโอ TikTok ฟรี — HD ไม่มีลายน้ำ เสียง MP3 สไลด์โชว์รูปภาพ",
+    footer2:"TokSave ไม่เกี่ยวข้องกับ TikTok หรือ ByteDance",err_empty:"วางลิงก์ TikTok ก่อน เปิด TikTok → แชร์ → คัดลอกลิงก์ แล้ววางที่นี่",err_not_tiktok:"นั่นไม่เหมือนลิงก์ TikTok โปรดวางลิงก์ tiktok.com, vt.tiktok.com หรือ vm.tiktok.com",
+    err_fetch:"ไม่สามารถดึงวิดีโอนั้นได้ อาจเป็นส่วนตัว ถูกลบ หรือถูกล็อกภูมิภาค คัดลอกลิงก์จาก TikTok อีกครั้ง (แชร์ → คัดลอกลิงก์) แล้วลองใหม่",paste_empty_btn:"ว่าง!",paste_tap_box:"👇 แตะช่อง",
+    paste_hint_html:"👆 <b>ตอนนี้กดช่องด้านบนค้างไว้</b> แล้วแตะ <b>วาง</b><br>ทันทีที่ลิงก์มาถึง เราจะเริ่มค้นหาวิดีโออัตโนมัติ — ไม่ต้องแตะอะไรอีก<br><span style=\"opacity:.85\">เบราว์เซอร์ของคุณไม่อนุญาตให้ปุ่มอ่านคลิปบอร์ดโดยตรง</span>",clipboard_empty_html:"คลิปบอร์ดของคุณว่าง — คัดลอกลิงก์ TikTok ก่อนด้วย <b>แชร์ → คัดลอกลิงก์</b> แล้วแตะ <b>วาง</b> อีกครั้ง",dl_downloading:"กำลังดาวน์โหลด… {pct}%",
+    dl_downloading_mb:"กำลังดาวน์โหลด… {mb} MB",dl_wait:"กำลังดาวน์โหลด โปรดรอสักครู่…",dl_progress:"กำลังดาวน์โหลด… <b>{pct}%</b> ({mb} MB) — โปรดอยู่หน้านี้",
+    dl_progress_mb:"กำลังดาวน์โหลด… <b>{mb} MB</b> — โปรดอยู่หน้านี้",dl_saved_btn:"✓ บันทึกแล้ว — ดาวน์โหลดอีกครั้ง",dl_saved_html:"✅ <b>ดาวน์โหลดเสร็จ!</b> ไฟล์: <b>{file}</b> — ตรวจสอบโฟลเดอร์ดาวน์โหลด / แกลเลอรีของคุณ<br>หากเบราว์เซอร์ขออนุญาตด้านล่าง ให้แตะ <b>อนุญาต / ดาวน์โหลด</b> — นั่นเป็นการตรวจสอบความปลอดภัย มักเพียงครั้งเดียว",
+    dl_fail_html:"⚠️ ไฟล์นี้ดาวน์โหลดโดยตรงไม่ได้ (เครือข่าย/CORS บล็อก) แตะปุ่มอีกครั้ง หากยังไม่ได้ วิธีสุดท้าย <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">แตะที่นี่เพื่อเปิดไฟล์</a> แล้วใช้เมนู ⋮ / กดค้างและเลือก <b>ดาวน์โหลด</b>",stat_long:"{v} ความยาว",stat_views:"{v} ยอดดู",
+    stat_likes:"{v} ถูกใจ",stat_comments:"{v} ความคิดเห็น",stat_shares:"{v} แชร์",
+    creator_default:"ครีเอเตอร์ TikTok",video_default:"วิดีโอ TikTok",opt_hd:"ดาวน์โหลด HD",
+    opt_sd:"ดาวน์โหลด SD",opt_video:"ดาวน์โหลดวิดีโอ",opt_mp3:"ดาวน์โหลดเสียง MP3",
+    no_watermark:"ไม่มีลายน้ำ",bg_music:"เพลงพื้นหลัง",photo_alt:"รูปภาพ TikTok {n} — แตะเพื่อดาวน์โหลดขนาดเต็ม",
+    cover_alt:"ปกวิดีโอ TikTok",avatar_alt:"รูปโปรไฟล์ครีเอเตอร์ TikTok"
+  },
+  fil:{
+    doc_title:"TokSave - TikTok Video Downloader Walang Watermark HD Libre",nav_how:"Paano gamitin",nav_features:"Mga tampok",
+    nav_faq:"FAQ",lang_label:"Wika",theme_light:"Maliwanag",
+    theme_dark:"Madilim",theme_to_light:"Lumipat sa maliwanag na tema",theme_to_dark:"Lumipat sa madilim na tema",
+    theme_title:"Madilim / maliwanag na tema",hero_title:"TikTok Video Downloader<br><span class=\"c\">Walang</span> <span class=\"p\">Watermark</span>",hero_p:"Ang TokSave ay libreng <strong>TikTok video downloader</strong>: i-paste ang anumang TikTok link upang <strong>i-download ang TikTok video nang walang watermark</strong> sa HD. Maaari mo ring kunin ang MP3 audio o photo slideshow — walang app at walang sign-up.",
+    hero_p2:"Libre at mabilis sa anumang telepono, tablet o computer — sa buong mundo.",placeholder:"I-paste dito ang TikTok link…  https://www.tiktok.com/@user/video/…",input_aria:"Link ng TikTok video",
+    paste:"I-paste",pasting:"Pina-paste…",pasted:"✓ Na-paste",
+    download_video:"I-download ang Video",fetching:"Hinahanap ang video…",tool_note:"Gumagana sa tiktok.com, vt.tiktok.com at vm.tiktok.com links · HD video · MP3 audio · Photo slideshows",
+    preview_show:"Preview",preview_hide:"Itago ang preview",preview_small:"Panoorin ang video bago i-download",
+    preview_note:"Para panoorin lang ito — kung gusto mo, i-download ang HD / SD / MP3 gamit ang mga button sa ibaba.",save_hint:"I-tap ang download button at mase-save ang file <b>direkta</b> sa iyong device — walang bagong page.",save_hint_video:"I-tap muna ang <b>▶ Preview</b> upang panoorin ang video, pagkatapos ay ida-download ng HD / SD / MP3 buttons ang file <b>direkta</b> — walang bagong page, walang dagdag na permiso. Kung magtanong ang browser mo, i-tap ang <b>Allow / Download</b>; isang beses lang na security check iyon.",
+    save_hint_photo:"I-tap ang anumang larawan upang i-download ito direkta sa buong laki.",again:"Mag-download ng ibang video",ad_native:"Advertisement · Native Banner",
+    ad_direct:"Advertisement · Direct Link",ad_728:"Advertisement · 728×90",ad_300:"Advertisement · 300×250",
+    ad_160300:"Advertisement · 160×300",ad_468:"Advertisement · 468×60",ad_160600:"Advertisement · 160×600",
+    ad_space_native:"<b>Ad space — Native Banner</b><br>Maaaring narito ang iyong ad",ad_space_728:"<b>Ad space — 728×90</b><br>Maaaring narito ang iyong ad",ad_space_300:"<b>Ad space — 300×250</b><br>Maaaring narito ang iyong ad",
+    ad_space_160300:"<b>Ad space<br>160×300</b><br>Maaaring narito ang iyong ad",ad_space_468:"<b>Ad space — 468×60</b> · Maaaring narito ang iyong ad",ad_space_160600:"<b>Ad space<br>160×600</b><br>Maaaring narito ang iyong ad",
+    ad_space_320:"<b>Ad space — 320×50</b> · Maaaring narito ang iyong ad",direct_link_text:"Sponsored — tingnan ang alok na ito",close_ad:"Isara ang ad",
+    how_h2:"Paano mag-download ng TikTok video nang walang watermark",how_sub:"Tatlong tap. Walang app na i-install, walang sign-up.",step1_h:"Kopyahin ang link",
+    step1_p:"Buksan ang TikTok, i-tap ang <b>Share</b> sa video, pagkatapos ay <b>Copy link</b>.",step2_h:"I-paste dito",step2_p:"I-paste ang link sa kahon sa itaas at pindutin ang <b>I-download ang Video</b>.",
+    step3_h:"I-save sa HD",step3_p:"Piliin ang <b>HD walang watermark</b>, ang normal na bersyon, o ang <b>MP3</b> tunog lang.",feat_h2:"Bakit gamitin ang TikTok downloader na ito?",
+    feat_sub:"Ginawa upang maging mabilis sa anumang telepono, kahit mabagal ang mobile data.",feat1_h:"HD, walang watermark",feat1_p:"Malinis na orihinal na kalidad — walang TikTok logo sa na-save mong video.",
+    feat2_h:"MP3 audio download",feat2_p:"I-save lang ang kanta o tunog mula sa anumang TikTok bilang MP3 file.",feat3_h:"Photo slideshows din",
+    feat3_p:"Photo-mode posts? I-download ang bawat larawan sa buong laki, isang tap lang.",feat4_h:"Libre gamitin",feat4_p:"Walang account, walang app. Gumagana sa Android, iPhone at computer.",
+    faq_h2:"TikTok downloader — mga madalas itanong",faq_sub:"Mabilis na sagot tungkol sa pag-download ng TikTok videos gamit ang TokSave.",faq1_q:"Paano ako magda-download ng TikTok video nang walang watermark?",
+    faq1_a:"Kopyahin ang video link mula sa Share menu ng TikTok, i-paste ito sa kahon sa itaas ng pahinang ito, pindutin ang I-download ang Video, pagkatapos ay piliin ang “Download HD — No Watermark”. Ang malinis na HD file ay direktang mase-save sa iyong device.",faq2_q:"Libre ba ang TokSave? Kailangan ko ba ng account?",faq2_a:"Oo, lubos itong libre. Walang sign-up, walang app na i-install, at gumagana ito sa anumang browser sa Android, iPhone, tablet o computer.",
+    faq3_q:"Maaari ko bang i-download lang ang musika / MP3?",faq3_a:"Oo. Pagkatapos mag-paste ng link, piliin ang “Download MP3 Audio” at makukuha mo lang ang tunog mula sa video bilang MP3 file.",faq4_q:"Saan napupunta ang na-download na video?",
+    faq4_a:"Sa Android, napupunta ito sa Downloads folder at karaniwang lumalabas sa Gallery. Sa iPhone, buksan ang Files app → Downloads, o i-save ito sa Photos mula roon. Nagsisimula ang download direkta sa pahinang ito.",faq5_q:"Bakit hindi gumana ang link ko?",faq5_a:"Tiyaking kinopya mo ang buong link mula sa Share → Copy link ng TikTok at pampubliko ang video. Hindi makukuha ang private, nabura o region-locked na videos. Kopyahin muli ang link at subukan ulit.",
+    faq6_q:"Maaari ko bang i-download ang TikTok photo slideshows?",faq6_a:"Oo — i-paste ang link ng photo-mode post at ipapakita ng TokSave ang bawat larawan upang ma-save mo sa buong laki, kasama ang background music bilang MP3.",faq7_q:"Gumagana ba ito sa iPhone at Android?",
+    faq7_a:"Oo. Tumatakbo ang TokSave sa browser mo, kaya gumagana ito sa Android, iPhone, tablet at computer — walang i-install.",owner_summary:"Para sa may-ari ng site — gabay sa Adsterra ads (lahat ng format)",footer1:"Libreng TikTok video downloader — HD walang watermark, MP3 audio, photo slideshows.",
+    footer2:"Ang TokSave ay hindi kaugnay ng TikTok o ByteDance.",err_empty:"Mag-paste muna ng TikTok link. Buksan ang TikTok → Share → Copy link, pagkatapos ay i-paste dito.",err_not_tiktok:"Hindi iyan mukhang TikTok link. Mag-paste ng tiktok.com, vt.tiktok.com o vm.tiktok.com link.",
+    err_fetch:"Hindi makuha ang video na iyon. Maaaring private, nabura o region-locked ito. Kopyahin muli ang link mula sa TikTok (Share → Copy link) at subukan ulit.",paste_empty_btn:"Walang laman!",paste_tap_box:"👇 I-tap ang kahon",
+    paste_hint_html:"👆 <b>Ngayon i-long-press ang kahon sa itaas</b> (pindutin at hawakan), pagkatapos ay i-tap ang <b>Paste</b>.<br>Pagdating ng link, awtomatiko naming hahanapin ang video — wala nang ibang i-tap.<br><span style=\"opacity:.85\">Hindi pinapayagan ng browser mo na direktang basahin ng button ang clipboard.</span>",clipboard_empty_html:"Walang laman ang clipboard mo — kopyahin muna ang TikTok link gamit ang <b>Share → Copy link</b>, pagkatapos ay i-tap muli ang <b>I-paste</b>.",dl_downloading:"Dina-download… {pct}%",
+    dl_downloading_mb:"Dina-download… {mb} MB",dl_wait:"Dina-download, sandali lang…",dl_progress:"Dina-download… <b>{pct}%</b> ({mb} MB) — manatili sa pahinang ito.",
+    dl_progress_mb:"Dina-download… <b>{mb} MB</b> — manatili sa pahinang ito.",dl_saved_btn:"✓ Na-save — i-download muli",dl_saved_html:"✅ <b>Tapos na ang download!</b> File: <b>{file}</b> — tingnan ang Downloads folder / Gallery mo.<br>Kung humingi ng permiso ang browser sa ibaba, i-tap ang <b>Allow / Download</b> — security check niya iyon, karaniwan isang beses lang.",
+    dl_fail_html:"⚠️ Hindi direktang ma-download ang file na ito (hinarang ng network/CORS). I-tap muli ang button; kung mabigo pa rin, bilang huling paraan <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">i-tap dito upang buksan ang file</a>, pagkatapos ay gamitin ang ⋮ menu / long-press at piliin ang <b>Download</b>.",stat_long:"{v} ang haba",stat_views:"{v} views",
+    stat_likes:"{v} likes",stat_comments:"{v} comments",stat_shares:"{v} shares",
+    creator_default:"TikTok creator",video_default:"TikTok video",opt_hd:"Download HD",
+    opt_sd:"Download SD",opt_video:"I-download ang Video",opt_mp3:"Download MP3 Audio",
+    no_watermark:"walang watermark",bg_music:"background music",photo_alt:"TikTok photo {n} — i-tap upang i-download sa buong laki",
+    cover_alt:"Cover ng TikTok video",avatar_alt:"Profile picture ng TikTok creator"
+  },
+  ms:{
+    doc_title:"TokSave - Pemuat Turun Video TikTok Tanpa Tanda Air HD Percuma",nav_how:"Cara guna",nav_features:"Ciri",
+    nav_faq:"Soalan Lazim",lang_label:"Bahasa",theme_light:"Cerah",
+    theme_dark:"Gelap",theme_to_light:"Tukar ke tema cerah",theme_to_dark:"Tukar ke tema gelap",
+    theme_title:"Tema gelap / cerah",hero_title:"Pemuat Turun Video TikTok<br><span class=\"c\">Tanpa</span> <span class=\"p\">Tanda Air</span>",hero_p:"TokSave ialah <strong>pemuat turun video TikTok</strong> percuma: tampal sebarang pautan TikTok untuk <strong>memuat turun video TikTok tanpa tanda air</strong> dalam HD. Anda juga boleh mengambil audio MP3 atau tayangan slaid foto — tiada aplikasi dan tiada pendaftaran.",
+    hero_p2:"Percuma dan pantas pada mana-mana telefon, tablet atau komputer — di seluruh dunia.",placeholder:"Tampal pautan TikTok di sini…  https://www.tiktok.com/@user/video/…",input_aria:"Pautan video TikTok",
+    paste:"Tampal",pasting:"Menampal…",pasted:"✓ Ditampal",
+    download_video:"Muat Turun Video",fetching:"Mencari video…",tool_note:"Berfungsi dengan pautan tiktok.com, vt.tiktok.com dan vm.tiktok.com · Video HD · Audio MP3 · Tayangan slaid foto",
+    preview_show:"Pratonton",preview_hide:"Sembunyi pratonton",preview_small:"Tonton video sebelum memuat turun",
+    preview_note:"Ini hanya untuk menonton — jika anda suka, muat turun HD / SD / MP3 dengan butang di bawah.",save_hint:"Ketik butang muat turun dan fail akan disimpan <b>terus</b> ke peranti anda — tiada halaman baharu.",save_hint_video:"Ketik <b>▶ Pratonton</b> dahulu untuk menonton video, kemudian butang HD / SD / MP3 akan memuat turun fail <b>terus</b> — tiada halaman baharu, tiada kebenaran tambahan. Jika pelayar anda bertanya, ketik <b>Benarkan / Muat Turun</b>; itu semakan keselamatan sekali sahaja.",
+    save_hint_photo:"Ketik mana-mana foto untuk memuat turunnya terus dalam saiz penuh.",again:"Muat turun video lain",ad_native:"Iklan · Native Banner",
+    ad_direct:"Iklan · Direct Link",ad_728:"Iklan · 728×90",ad_300:"Iklan · 300×250",
+    ad_160300:"Iklan · 160×300",ad_468:"Iklan · 468×60",ad_160600:"Iklan · 160×600",
+    ad_space_native:"<b>Ruang iklan — Native Banner</b><br>Iklan anda boleh berada di sini",ad_space_728:"<b>Ruang iklan — 728×90</b><br>Iklan anda boleh berada di sini",ad_space_300:"<b>Ruang iklan — 300×250</b><br>Iklan anda boleh berada di sini",
+    ad_space_160300:"<b>Ruang iklan<br>160×300</b><br>Iklan anda boleh berada di sini",ad_space_468:"<b>Ruang iklan — 468×60</b> · Iklan anda boleh berada di sini",ad_space_160600:"<b>Ruang iklan<br>160×600</b><br>Iklan anda boleh berada di sini",
+    ad_space_320:"<b>Ruang iklan — 320×50</b> · Iklan anda boleh berada di sini",direct_link_text:"Ditaja — lihat tawaran ini",close_ad:"Tutup iklan",
+    how_h2:"Cara memuat turun video TikTok tanpa tanda air",how_sub:"Tiga ketikan. Tiada aplikasi untuk dipasang, tiada pendaftaran.",step1_h:"Salin pautan",
+    step1_p:"Buka TikTok, ketik <b>Kongsi</b> pada video, kemudian ketik <b>Salin pautan</b>.",step2_h:"Tampal di sini",step2_p:"Tampal pautan ke dalam kotak di atas dan tekan <b>Muat Turun Video</b>.",
+    step3_h:"Simpan dalam HD",step3_p:"Pilih <b>HD tanpa tanda air</b>, versi biasa, atau hanya bunyi <b>MP3</b>.",feat_h2:"Mengapa menggunakan pemuat turun TikTok ini?",
+    feat_sub:"Dibina untuk pantas pada mana-mana telefon, walaupun data mudah alih perlahan.",feat1_h:"HD, tanpa tanda air",feat1_p:"Kualiti asal yang bersih — tiada logo TikTok pada video yang disimpan.",
+    feat2_h:"Muat turun audio MP3",feat2_p:"Simpan hanya lagu atau bunyi daripada mana-mana TikTok sebagai fail MP3.",feat3_h:"Tayangan slaid foto juga",
+    feat3_p:"Siaran mod foto? Muat turun setiap gambar dalam saiz penuh, sekali ketik.",feat4_h:"Percuma digunakan",feat4_p:"Tiada akaun, tiada aplikasi. Berfungsi pada Android, iPhone dan komputer.",
+    faq_h2:"Pemuat turun TikTok — soalan lazim",faq_sub:"Jawapan pantas tentang memuat turun video TikTok dengan TokSave.",faq1_q:"Bagaimana saya memuat turun video TikTok tanpa tanda air?",
+    faq1_a:"Salin pautan video dari menu Kongsi TikTok, tampalkannya ke dalam kotak di bahagian atas halaman ini, tekan Muat Turun Video, kemudian pilih “Muat Turun HD — Tanpa Tanda Air”. Fail HD yang bersih akan disimpan terus ke peranti anda.",faq2_q:"Adakah TokSave percuma? Perlukah saya akaun?",faq2_a:"Ya, ia percuma sepenuhnya. Tiada pendaftaran, tiada aplikasi untuk dipasang, dan ia berfungsi dalam mana-mana pelayar pada Android, iPhone, tablet atau komputer.",
+    faq3_q:"Bolehkah saya memuat turun muzik / MP3 sahaja?",faq3_a:"Ya. Selepas menampal pautan, pilih “Muat Turun Audio MP3” dan anda akan mendapat hanya bunyi daripada video sebagai fail MP3.",faq4_q:"Ke mana video yang dimuat turun pergi?",
+    faq4_a:"Pada Android ia masuk ke folder Muat Turun dan biasanya muncul dalam Galeri. Pada iPhone, buka aplikasi Fail → Muat Turun, atau simpan ke Foto dari sana. Muat turun bermula terus di halaman ini.",faq5_q:"Mengapa pautan saya tidak berfungsi?",faq5_a:"Pastikan anda menyalin pautan penuh dari Kongsi → Salin pautan dan video itu awam. Video peribadi, dipadam atau dikunci rantau tidak boleh diambil. Salin pautan semula dan cuba lagi.",
+    faq6_q:"Bolehkah saya memuat turun tayangan slaid foto TikTok?",faq6_a:"Ya — tampal pautan siaran mod foto dan TokSave akan menunjukkan setiap gambar untuk anda simpan dalam saiz penuh, bersama muzik latar sebagai MP3.",faq7_q:"Adakah ia berfungsi pada iPhone dan Android?",
+    faq7_a:"Ya. TokSave berjalan dalam pelayar anda, jadi ia berfungsi pada Android, iPhone, tablet dan komputer — tiada apa untuk dipasang.",owner_summary:"Untuk pemilik tapak — panduan iklan Adsterra (semua format)",footer1:"Pemuat turun video TikTok percuma — HD tanpa tanda air, audio MP3, tayangan slaid foto.",
+    footer2:"TokSave tidak bergabung dengan TikTok atau ByteDance.",err_empty:"Tampal pautan TikTok dahulu. Buka TikTok → Kongsi → Salin pautan, kemudian tampal di sini.",err_not_tiktok:"Itu tidak kelihatan seperti pautan TikTok. Sila tampal pautan tiktok.com, vt.tiktok.com atau vm.tiktok.com.",
+    err_fetch:"Tidak dapat mengambil video itu. Ia mungkin peribadi, dipadam atau dikunci rantau. Salin pautan semula dari TikTok (Kongsi → Salin pautan) dan cuba lagi.",paste_empty_btn:"Kosong!",paste_tap_box:"👇 Ketik kotak",
+    paste_hint_html:"👆 <b>Sekarang tekan lama kotak di atas</b> (tekan dan tahan), kemudian ketik <b>Tampal</b>.<br>Sejurus pautan tiba, kami akan mula mencari video secara automatik — tiada apa lagi untuk diketuk.<br><span style=\"opacity:.85\">Pelayar anda tidak membenarkan butang membaca papan keratan secara terus.</span>",clipboard_empty_html:"Papan keratan anda kosong — salin pautan TikTok dahulu dengan <b>Kongsi → Salin pautan</b>, kemudian ketik <b>Tampal</b> sekali lagi.",dl_downloading:"Memuat turun… {pct}%",
+    dl_downloading_mb:"Memuat turun… {mb} MB",dl_wait:"Memuat turun, sila tunggu…",dl_progress:"Memuat turun… <b>{pct}%</b> ({mb} MB) — kekal di halaman ini.",
+    dl_progress_mb:"Memuat turun… <b>{mb} MB</b> — kekal di halaman ini.",dl_saved_btn:"✓ Disimpan — muat turun semula",dl_saved_html:"✅ <b>Muat turun selesai!</b> Fail: <b>{file}</b> — semak folder Muat Turun / Galeri anda.<br>Jika pelayar anda meminta kebenaran di bawah, ketik <b>Benarkan / Muat Turun</b> — itu semakan keselamatannya, biasanya sekali sahaja.",
+    dl_fail_html:"⚠️ Fail ini tidak dapat dimuat turun secara terus (rangkaian/CORS menyekatnya). Ketik butang sekali lagi; jika masih gagal, sebagai jalan terakhir <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">ketik di sini untuk membuka fail</a>, kemudian gunakan menu ⋮ / tekan lama dan pilih <b>Muat Turun</b>.",stat_long:"{v} panjang",stat_views:"{v} tontonan",
+    stat_likes:"{v} suka",stat_comments:"{v} komen",stat_shares:"{v} perkongsian",
+    creator_default:"Pencipta TikTok",video_default:"Video TikTok",opt_hd:"Muat Turun HD",
+    opt_sd:"Muat Turun SD",opt_video:"Muat Turun Video",opt_mp3:"Muat Turun Audio MP3",
+    no_watermark:"tanpa tanda air",bg_music:"muzik latar",photo_alt:"Foto TikTok {n} — ketik untuk memuat turun saiz penuh",
+    cover_alt:"Kulit video TikTok",avatar_alt:"Gambar profil pencipta TikTok"
+  },
+  it:{
+    doc_title:"TokSave - Scaricare video TikTok senza filigrana HD gratis",nav_how:"Come usare",nav_features:"Funzionalità",
+    nav_faq:"FAQ",lang_label:"Lingua",theme_light:"Chiaro",
+    theme_dark:"Scuro",theme_to_light:"Passa al tema chiaro",theme_to_dark:"Passa al tema scuro",
+    theme_title:"Tema scuro / chiaro",hero_title:"Scaricare video TikTok<br><span class=\"c\">Senza</span> <span class=\"p\">filigrana</span>",hero_p:"TokSave è un <strong>downloader di video TikTok</strong> gratuito: incolla qualsiasi link TikTok per <strong>scaricare il video TikTok senza filigrana</strong> in HD. Puoi anche salvare l’audio MP3 o la presentazione di foto — senza app e senza registrazione.",
+    hero_p2:"Gratuito e veloce su qualsiasi telefono, tablet o computer — in tutto il mondo.",placeholder:"Incolla qui il link TikTok…  https://www.tiktok.com/@user/video/…",input_aria:"Link del video TikTok",
+    paste:"Incolla",pasting:"Incollando…",pasted:"✓ Incollato",
+    download_video:"Scarica video",fetching:"Ricerca del video…",tool_note:"Funziona con link tiktok.com, vt.tiktok.com e vm.tiktok.com · Video HD · Audio MP3 · Presentazioni di foto",
+    preview_show:"Anteprima",preview_hide:"Nascondi anteprima",preview_small:"Guarda il video prima di scaricarlo",
+    preview_note:"Questo serve solo per guardare — se ti piace, scarica HD / SD / MP3 con i pulsanti qui sotto.",save_hint:"Tocca un pulsante di download e il file si salva <b>direttamente</b> sul tuo dispositivo — nessuna nuova pagina.",save_hint_video:"Tocca prima <b>▶ Anteprima</b> per guardare il video, poi i pulsanti HD / SD / MP3 scaricano il file <b>direttamente</b> — nessuna nuova pagina, nessun permesso extra. Se il browser lo chiede, tocca <b>Consenti / Scarica</b>; è un controllo di sicurezza una tantum.",
+    save_hint_photo:"Tocca qualsiasi foto per scaricarla direttamente a grandezza intera.",again:"Scarica un altro video",ad_native:"Pubblicità · Native Banner",
+    ad_direct:"Pubblicità · Direct Link",ad_728:"Pubblicità · 728×90",ad_300:"Pubblicità · 300×250",
+    ad_160300:"Pubblicità · 160×300",ad_468:"Pubblicità · 468×60",ad_160600:"Pubblicità · 160×600",
+    ad_space_native:"<b>Spazio pubblicitario — Native Banner</b><br>Il tuo annuncio potrebbe essere qui",ad_space_728:"<b>Spazio pubblicitario — 728×90</b><br>Il tuo annuncio potrebbe essere qui",ad_space_300:"<b>Spazio pubblicitario — 300×250</b><br>Il tuo annuncio potrebbe essere qui",
+    ad_space_160300:"<b>Spazio pubblicitario<br>160×300</b><br>Il tuo annuncio potrebbe essere qui",ad_space_468:"<b>Spazio pubblicitario — 468×60</b> · Il tuo annuncio potrebbe essere qui",ad_space_160600:"<b>Spazio pubblicitario<br>160×600</b><br>Il tuo annuncio potrebbe essere qui",
+    ad_space_320:"<b>Spazio pubblicitario — 320×50</b> · Il tuo annuncio potrebbe essere qui",direct_link_text:"Sponsorizzato — guarda questa offerta",close_ad:"Chiudi pubblicità",
+    how_h2:"Come scaricare un video TikTok senza filigrana",how_sub:"Tre tocchi. Nessuna app da installare, nessuna registrazione.",step1_h:"Copia il link",
+    step1_p:"Apri TikTok, tocca <b>Condividi</b> sul video, poi tocca <b>Copia link</b>.",step2_h:"Incollalo qui",step2_p:"Incolla il link nella casella qui sopra e premi <b>Scarica video</b>.",
+    step3_h:"Salva in HD",step3_p:"Scegli <b>HD senza filigrana</b>, la versione normale, o solo il suono <b>MP3</b>.",feat_h2:"Perché usare questo downloader TikTok?",
+    feat_sub:"Creato per essere veloce su qualsiasi telefono, anche con dati mobili lenti.",feat1_h:"HD, senza filigrana",feat1_p:"Qualità originale pulita — nessun logo TikTok sul video salvato.",
+    feat2_h:"Download audio MP3",feat2_p:"Salva solo la canzone o il suono di qualsiasi TikTok come file MP3.",feat3_h:"Anche presentazioni di foto",
+    feat3_p:"Post fotografici? Scarica ogni immagine a grandezza intera, con un tocco.",feat4_h:"Gratuito",feat4_p:"Nessun account, nessuna app. Funziona su Android, iPhone e computer.",
+    faq_h2:"Downloader TikTok — domande frequenti",faq_sub:"Risposte rapide sullo scaricare video TikTok con TokSave.",faq1_q:"Come scarico un video TikTok senza filigrana?",
+    faq1_a:"Copia il link del video dal menu Condividi di TikTok, incollalo nella casella in alto in questa pagina, premi Scarica video, poi scegli «Scarica HD — senza filigrana». Il file HD pulito si salva direttamente sul tuo dispositivo.",faq2_q:"TokSave è gratuito? Serve un account?",faq2_a:"Sì, è completamente gratuito. Nessuna registrazione, nessuna app da installare, e funziona in qualsiasi browser su Android, iPhone, tablet o computer.",
+    faq3_q:"Posso scaricare solo la musica / MP3?",faq3_a:"Sì. Dopo aver incollato un link, scegli «Scarica audio MP3» e otterrai solo il suono del video come file MP3.",faq4_q:"Dove va il video scaricato?",
+    faq4_a:"Su Android va nella cartella Download e di solito appare nella Galleria. Su iPhone, apri l’app File → Download, oppure salvalo in Foto da lì. Il download inizia direttamente in questa pagina.",faq5_q:"Perché il mio link non ha funzionato?",faq5_a:"Assicurati di aver copiato il link completo da Condividi → Copia link e che il video sia pubblico. I video privati, eliminati o bloccati per regione non possono essere recuperati. Copia di nuovo il link e riprova.",
+    faq6_q:"Posso scaricare le presentazioni di foto TikTok?",faq6_a:"Sì — incolla il link di un post fotografico e TokSave mostrerà ogni immagine per salvarla a grandezza intera, insieme alla musica di sottofondo in MP3.",faq7_q:"Funziona su iPhone e Android?",
+    faq7_a:"Sì. TokSave funziona nel browser, quindi su Android, iPhone, tablet e computer — nulla da installare.",owner_summary:"Per il proprietario del sito — guida pubblicitaria Adsterra (tutti i formati)",footer1:"Downloader gratuito di video TikTok — HD senza filigrana, audio MP3, presentazioni di foto.",
+    footer2:"TokSave non è affiliato a TikTok o ByteDance.",err_empty:"Incolla prima un link TikTok. Apri TikTok → Condividi → Copia link, poi incollalo qui.",err_not_tiktok:"Non sembra un link TikTok. Incolla un link tiktok.com, vt.tiktok.com o vm.tiktok.com.",
+    err_fetch:"Impossibile recuperare quel video. Potrebbe essere privato, eliminato o bloccato per regione. Copia di nuovo il link da TikTok (Condividi → Copia link) e riprova.",paste_empty_btn:"Vuoto!",paste_tap_box:"👇 Tocca la casella",
+    paste_hint_html:"👆 <b>Ora tieni premuta la casella qui sopra</b>, poi tocca <b>Incolla</b>.<br>Appena il link arriva, cercheremo automaticamente il video — nient’altro da toccare.<br><span style=\"opacity:.85\">Il tuo browser non lascia che il pulsante legga direttamente gli appunti.</span>",clipboard_empty_html:"I tuoi appunti sono vuoti — copia prima un link TikTok con <b>Condividi → Copia link</b>, poi tocca di nuovo <b>Incolla</b>.",dl_downloading:"Download in corso… {pct}%",
+    dl_downloading_mb:"Download in corso… {mb} MB",dl_wait:"Download in corso, attendi…",dl_progress:"Download in corso… <b>{pct}%</b> ({mb} MB) — resta su questa pagina.",
+    dl_progress_mb:"Download in corso… <b>{mb} MB</b> — resta su questa pagina.",dl_saved_btn:"✓ Salvato — scarica di nuovo",dl_saved_html:"✅ <b>Download completato!</b> File: <b>{file}</b> — controlla la cartella Download / Galleria.<br>Se il browser chiede il permesso in basso, tocca <b>Consenti / Scarica</b> — è il suo controllo di sicurezza, di solito una sola volta.",
+    dl_fail_html:"⚠️ Questo file non è stato scaricato direttamente (rete/CORS bloccata). Tocca di nuovo il pulsante; se fallisce ancora, come ultima risorsa <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">tocca qui per aprire il file</a>, poi usa il menu ⋮ / pressione lunga e scegli <b>Scarica</b>.",stat_long:"{v} di durata",stat_views:"{v} visualizzazioni",
+    stat_likes:"{v} mi piace",stat_comments:"{v} commenti",stat_shares:"{v} condivisioni",
+    creator_default:"Creator TikTok",video_default:"Video TikTok",opt_hd:"Scarica HD",
+    opt_sd:"Scarica SD",opt_video:"Scarica video",opt_mp3:"Scarica audio MP3",
+    no_watermark:"senza filigrana",bg_music:"musica di sottofondo",photo_alt:"Foto TikTok {n} — tocca per scaricare a grandezza intera",
+    cover_alt:"Copertina del video TikTok",avatar_alt:"Foto profilo del creator TikTok"
+  },
+  ja:{
+    doc_title:"TokSave - 透かしなしTikTok動画ダウンローダー HD無料",nav_how:"使い方",nav_features:"機能",
+    nav_faq:"よくある質問",lang_label:"言語",theme_light:"ライト",
+    theme_dark:"ダーク",theme_to_light:"ライトテーマに切り替え",theme_to_dark:"ダークテーマに切り替え",
+    theme_title:"ダーク / ライトテーマ",hero_title:"TikTok動画ダウンローダー<br><span class=\"c\">透かし</span><span class=\"p\">なし</span>",hero_p:"TokSaveは無料の<strong>TikTok動画ダウンローダー</strong>です。TikTokリンクを貼り付けるだけで、<strong>透かしなしのTikTok動画</strong>をHDでダウンロードできます。MP3音声や写真スライドショーも保存できます。アプリも登録も不要です。",
+    hero_p2:"どのスマートフォン、タブレット、パソコンでも無料で高速 — 世界中で使えます。",placeholder:"ここにTikTokリンクを貼り付け…  https://www.tiktok.com/@user/video/…",input_aria:"TikTok動画リンク",
+    paste:"貼り付け",pasting:"貼り付け中…",pasted:"✓ 貼り付けました",
+    download_video:"動画をダウンロード",fetching:"動画を検索中…",tool_note:"tiktok.com、vt.tiktok.com、vm.tiktok.comリンクに対応 · HD動画 · MP3音声 · 写真スライドショー",
+    preview_show:"プレビュー",preview_hide:"プレビューを閉じる",preview_small:"ダウンロード前に動画を見る",
+    preview_note:"これは見るためだけです。気に入ったら下のボタンでHD / SD / MP3をダウンロードしてください。",save_hint:"ダウンロードボタンをタップすると、ファイルが<b>直接</b>デバイスに保存されます。新しいページは開きません。",save_hint_video:"まず<b>▶ プレビュー</b>をタップして動画を見てから、HD / SD / MP3ボタンでファイルを<b>直接</b>ダウンロードしてください。新しいページも追加の許可も不要です。ブラウザが尋ねたら<b>許可 / ダウンロード</b>をタップしてください。一度だけのセキュリティ確認です。",
+    save_hint_photo:"写真をタップすると、フルサイズで直接ダウンロードできます。",again:"別の動画をダウンロード",ad_native:"広告 · Native Banner",
+    ad_direct:"広告 · Direct Link",ad_728:"広告 · 728×90",ad_300:"広告 · 300×250",
+    ad_160300:"広告 · 160×300",ad_468:"広告 · 468×60",ad_160600:"広告 · 160×600",
+    ad_space_native:"<b>広告スペース — Native Banner</b><br>あなたの広告をここに掲載できます",ad_space_728:"<b>広告スペース — 728×90</b><br>あなたの広告をここに掲載できます",ad_space_300:"<b>広告スペース — 300×250</b><br>あなたの広告をここに掲載できます",
+    ad_space_160300:"<b>広告スペース<br>160×300</b><br>あなたの広告をここに掲載できます",ad_space_468:"<b>広告スペース — 468×60</b> · あなたの広告をここに掲載できます",ad_space_160600:"<b>広告スペース<br>160×600</b><br>あなたの広告をここに掲載できます",
+    ad_space_320:"<b>広告スペース — 320×50</b> · あなたの広告をここに掲載できます",direct_link_text:"スポンサー — このオファーを見る",close_ad:"広告を閉じる",
+    how_h2:"透かしなしでTikTok動画をダウンロードする方法",how_sub:"3タップだけ。アプリのインストールも登録も不要です。",step1_h:"リンクをコピー",
+    step1_p:"TikTokを開き、動画の<b>共有</b>をタップしてから<b>リンクをコピー</b>をタップします。",step2_h:"ここに貼り付け",step2_p:"上のボックスにリンクを貼り付けて<b>動画をダウンロード</b>を押します。",
+    step3_h:"HDで保存",step3_p:"<b>透かしなしHD</b>、通常版、または<b>MP3</b>音声のみを選択します。",feat_h2:"このTikTokダウンローダーを使う理由",
+    feat_sub:"低速なモバイルデータでも、どのスマートフォンでも高速に動作するよう作られています。",feat1_h:"HD、透かしなし",feat1_p:"きれいな元の画質 — 保存した動画にTikTokロゴは入りません。",
+    feat2_h:"MP3音声ダウンロード",feat2_p:"どのTikTokからも曲や音だけをMP3ファイルとして保存できます。",feat3_h:"写真スライドショーも",
+    feat3_p:"写真投稿ですか？すべての画像をフルサイズでワンタップでダウンロードできます。",feat4_h:"無料で使える",feat4_p:"アカウントもアプリも不要。Android、iPhone、パソコンで使えます。",
+    faq_h2:"TikTokダウンローダー — よくある質問",faq_sub:"TokSaveでTikTok動画をダウンロードすることについての短い回答です。",faq1_q:"透かしなしでTikTok動画をダウンロードするには？",
+    faq1_a:"TikTokの共有メニューから動画リンクをコピーし、このページ上部のボックスに貼り付けて「動画をダウンロード」を押し、「HDダウンロード — 透かしなし」を選択してください。きれいなHDファイルが直接デバイスに保存されます。",faq2_q:"TokSaveは無料ですか？アカウントは必要ですか？",faq2_a:"はい、完全に無料です。登録もアプリのインストールも不要で、Android、iPhone、タブレット、パソコンのどのブラウザでも使えます。",
+    faq3_q:"音楽 / MP3だけをダウンロードできますか？",faq3_a:"はい。リンクを貼り付けた後「MP3音声をダウンロード」を選択すると、動画の音だけをMP3ファイルとして取得できます。",faq4_q:"ダウンロードした動画はどこに行きますか？",
+    faq4_a:"Androidではダウンロードフォルダに入り、通常ギャラリーに表示されます。iPhoneではファイルアプリ → ダウンロードを開くか、そこから写真に保存してください。ダウンロードはこのページで直接始まります。",faq5_q:"リンクが機能しなかったのはなぜですか？",faq5_a:"共有 → リンクをコピーから完全なリンクをコピーし、動画が公開されていることを確認してください。非公開、削除済み、または地域制限された動画は取得できません。リンクをもう一度コピーして再試行してください。",
+    faq6_q:"TikTok写真スライドショーをダウンロードできますか？",faq6_a:"はい — 写真投稿のリンクを貼り付けると、TokSaveがすべての画像を表示し、フルサイズで保存できます。BGMもMP3として取得できます。",faq7_q:"iPhoneとAndroidで使えますか？",
+    faq7_a:"はい。TokSaveはブラウザで動作するので、Android、iPhone、タブレット、パソコンで使えます。インストールするものはありません。",owner_summary:"サイト所有者向け — Adsterra広告設定ガイド（全形式）",footer1:"無料TikTok動画ダウンローダー — 透かしなしHD、MP3音声、写真スライドショー。",
+    footer2:"TokSaveはTikTokまたはByteDanceと提携していません。",err_empty:"まずTikTokリンクを貼り付けてください。TikTokを開く → 共有 → リンクをコピーして、ここに貼り付けます。",err_not_tiktok:"TikTokリンクではないようです。tiktok.com、vt.tiktok.com、またはvm.tiktok.comリンクを貼り付けてください。",
+    err_fetch:"その動画を取得できませんでした。非公開、削除済み、または地域制限されている可能性があります。TikTokからリンクをもう一度コピーして（共有 → リンクをコピー）再試行してください。",paste_empty_btn:"空です！",paste_tap_box:"👇 ボックスをタップ",
+    paste_hint_html:"👆 <b>上のボックスを長押し</b>してから<b>貼り付け</b>をタップしてください。<br>リンクが届くと自動的に動画の検索を開始します。他にタップするものはありません。<br><span style=\"opacity:.85\">ブラウザがボタンにクリップボードを直接読ませていません。</span>",clipboard_empty_html:"クリップボードが空です — まず<b>共有 → リンクをコピー</b>でTikTokリンクをコピーしてから、もう一度<b>貼り付け</b>をタップしてください。",dl_downloading:"ダウンロード中… {pct}%",
+    dl_downloading_mb:"ダウンロード中… {mb} MB",dl_wait:"ダウンロード中です。お待ちください…",dl_progress:"ダウンロード中… <b>{pct}%</b> ({mb} MB) — このページに留まってください。",
+    dl_progress_mb:"ダウンロード中… <b>{mb} MB</b> — このページに留まってください。",dl_saved_btn:"✓ 保存しました — 再ダウンロード",dl_saved_html:"✅ <b>ダウンロード完了！</b>ファイル: <b>{file}</b> — ダウンロードフォルダ / ギャラリーを確認してください。<br>ブラウザが下部で許可を求めたら<b>許可 / ダウンロード</b>をタップしてください。通常は一度だけのセキュリティ確認です。",
+    dl_fail_html:"⚠️ このファイルは直接ダウンロードできませんでした（ネットワーク/CORSでブロック）。もう一度ボタンをタップしてください。それでも失敗する場合は、最後の手段として<a href=\"{url}\" target=\"_blank\" rel=\"noopener\">ここをタップしてファイルを開き</a>、⋮メニュー / 長押しで<b>ダウンロード</b>を選択してください。",stat_long:"{v}の長さ",stat_views:"{v}回再生",
+    stat_likes:"{v}いいね",stat_comments:"{v}コメント",stat_shares:"{v}シェア",
+    creator_default:"TikTokクリエイター",video_default:"TikTok動画",opt_hd:"HDをダウンロード",
+    opt_sd:"SDをダウンロード",opt_video:"動画をダウンロード",opt_mp3:"MP3音声をダウンロード",
+    no_watermark:"透かしなし",bg_music:"BGM",photo_alt:"TikTok写真 {n} — タップしてフルサイズでダウンロード",
+    cover_alt:"TikTok動画カバー",avatar_alt:"TikTokクリエイターのプロフィール写真"
+  },
+  ko:{
+    doc_title:"TokSave - 워터마크 없는 TikTok 동영상 다운로더 HD 무료",nav_how:"사용 방법",nav_features:"기능",
+    nav_faq:"자주 묻는 질문",lang_label:"언어",theme_light:"라이트",
+    theme_dark:"다크",theme_to_light:"라이트 테마로 전환",theme_to_dark:"다크 테마로 전환",
+    theme_title:"다크 / 라이트 테마",hero_title:"TikTok 동영상 다운로더<br><span class=\"c\">워터마크</span> <span class=\"p\">없이</span>",hero_p:"TokSave는 무료 <strong>TikTok 동영상 다운로더</strong>입니다. TikTok 링크를 붙여넣으면 <strong>워터마크 없는 TikTok 동영상</strong>을 HD로 다운로드할 수 있습니다. MP3 오디오나 사진 슬라이드쇼도 저장할 수 있으며 앱이나 가입이 필요 없습니다.",
+    hero_p2:"어떤 휴대폰, 태블릿, 컴퓨터에서도 무료로 빠르게 — 전 세계에서 사용할 수 있습니다.",placeholder:"여기에 TikTok 링크 붙여넣기…  https://www.tiktok.com/@user/video/…",input_aria:"TikTok 동영상 링크",
+    paste:"붙여넣기",pasting:"붙여넣는 중…",pasted:"✓ 붙여넣음",
+    download_video:"동영상 다운로드",fetching:"동영상 찾는 중…",tool_note:"tiktok.com, vt.tiktok.com, vm.tiktok.com 링크 지원 · HD 동영상 · MP3 오디오 · 사진 슬라이드쇼",
+    preview_show:"미리보기",preview_hide:"미리보기 숨기기",preview_small:"다운로드 전에 동영상 보기",
+    preview_note:"이것은 보기 위한 것입니다. 마음에 들면 아래 버튼으로 HD / SD / MP3를 다운로드하세요.",save_hint:"다운로드 버튼을 누르면 파일이 기기에 <b>직접</b> 저장됩니다. 새 페이지가 열리지 않습니다.",save_hint_video:"먼저 <b>▶ 미리보기</b>를 눌러 동영상을 본 다음 HD / SD / MP3 버튼으로 파일을 <b>직접</b> 다운로드하세요. 새 페이지도 추가 권한도 필요 없습니다. 브라우저가 물으면 <b>허용 / 다운로드</b>를 누르세요. 한 번만 하는 보안 확인입니다.",
+    save_hint_photo:"사진을 누르면 전체 크기로 직접 다운로드됩니다.",again:"다른 동영상 다운로드",ad_native:"광고 · Native Banner",
+    ad_direct:"광고 · Direct Link",ad_728:"광고 · 728×90",ad_300:"광고 · 300×250",
+    ad_160300:"광고 · 160×300",ad_468:"광고 · 468×60",ad_160600:"광고 · 160×600",
+    ad_space_native:"<b>광고 공간 — Native Banner</b><br>여기에 광고를 게재할 수 있습니다",ad_space_728:"<b>광고 공간 — 728×90</b><br>여기에 광고를 게재할 수 있습니다",ad_space_300:"<b>광고 공간 — 300×250</b><br>여기에 광고를 게재할 수 있습니다",
+    ad_space_160300:"<b>광고 공간<br>160×300</b><br>여기에 광고를 게재할 수 있습니다",ad_space_468:"<b>광고 공간 — 468×60</b> · 여기에 광고를 게재할 수 있습니다",ad_space_160600:"<b>광고 공간<br>160×600</b><br>여기에 광고를 게재할 수 있습니다",
+    ad_space_320:"<b>광고 공간 — 320×50</b> · 여기에 광고를 게재할 수 있습니다",direct_link_text:"스폰서 — 이 혜택 보기",close_ad:"광고 닫기",
+    how_h2:"워터마크 없이 TikTok 동영상 다운로드하는 방법",how_sub:"세 번의 탭. 앱 설치도 가입도 필요 없습니다.",step1_h:"링크 복사",
+    step1_p:"TikTok을 열고 동영상에서 <b>공유</b>를 누른 다음 <b>링크 복사</b>를 누르세요.",step2_h:"여기에 붙여넣기",step2_p:"위 상자에 링크를 붙여넣고 <b>동영상 다운로드</b>를 누르세요.",
+    step3_h:"HD로 저장",step3_p:"<b>워터마크 없는 HD</b>, 일반 버전, 또는 <b>MP3</b> 소리만 선택하세요.",feat_h2:"이 TikTok 다운로더를 사용해야 하는 이유",
+    feat_sub:"느린 모바일 데이터에서도 어떤 휴대폰에서든 빠르게 작동하도록 만들었습니다.",feat1_h:"HD, 워터마크 없음",feat1_p:"깨끗한 원본 화질 — 저장된 동영상에 TikTok 로고가 없습니다.",
+    feat2_h:"MP3 오디오 다운로드",feat2_p:"어떤 TikTok에서든 노래나 소리만 MP3 파일로 저장하세요.",feat3_h:"사진 슬라이드쇼도",
+    feat3_p:"사진 게시물인가요? 모든 이미지를 전체 크기로 한 번의 탭으로 다운로드하세요.",feat4_h:"무료 사용",feat4_p:"계정도 앱도 필요 없습니다. Android, iPhone, 컴퓨터에서 작동합니다.",
+    faq_h2:"TikTok 다운로더 — 자주 묻는 질문",faq_sub:"TokSave로 TikTok 동영상을 다운로드하는 것에 대한 짧은 답변입니다.",faq1_q:"워터마크 없이 TikTok 동영상을 어떻게 다운로드하나요?",
+    faq1_a:"TikTok 공유 메뉴에서 동영상 링크를 복사하고 이 페이지 상단의 상자에 붙여넣은 뒤 동영상 다운로드를 누르고 “HD 다운로드 — 워터마크 없음”을 선택하세요. 깨끗한 HD 파일이 기기에 직접 저장됩니다.",faq2_q:"TokSave는 무료인가요? 계정이 필요한가요?",faq2_a:"네, 완전히 무료입니다. 가입이나 앱 설치가 필요 없으며 Android, iPhone, 태블릿, 컴퓨터의 모든 브라우저에서 작동합니다.",
+    faq3_q:"음악 / MP3만 다운로드할 수 있나요?",faq3_a:"네. 링크를 붙여넣은 후 “MP3 오디오 다운로드”를 선택하면 동영상의 소리만 MP3 파일로 받을 수 있습니다.",faq4_q:"다운로드한 동영상은 어디로 가나요?",
+    faq4_a:"Android에서는 다운로드 폴더에 들어가고 보통 갤러리에 나타납니다. iPhone에서는 파일 앱 → 다운로드를 열거나 거기서 사진에 저장하세요. 다운로드는 이 페이지에서 직접 시작됩니다.",faq5_q:"링크가 작동하지 않은 이유는 무엇인가요?",faq5_a:"공유 → 링크 복사로 전체 링크를 복사했고 동영상이 공개인지 확인하세요. 비공개, 삭제됨 또는 지역 제한 동영상은 가져올 수 없습니다. 링크를 다시 복사해 다시 시도하세요.",
+    faq6_q:"TikTok 사진 슬라이드쇼를 다운로드할 수 있나요?",faq6_a:"네 — 사진 게시물 링크를 붙여넣으면 TokSave가 모든 이미지를 보여주어 전체 크기로 저장할 수 있고 배경음악도 MP3로 받을 수 있습니다.",faq7_q:"iPhone과 Android에서 작동하나요?",
+    faq7_a:"네. TokSave는 브라우저에서 실행되므로 Android, iPhone, 태블릿, 컴퓨터에서 작동합니다. 설치할 것이 없습니다.",owner_summary:"사이트 소유자용 — Adsterra 광고 설정 가이드(모든 형식)",footer1:"무료 TikTok 동영상 다운로더 — 워터마크 없는 HD, MP3 오디오, 사진 슬라이드쇼.",
+    footer2:"TokSave는 TikTok 또는 ByteDance와 제휴하지 않았습니다.",err_empty:"먼저 TikTok 링크를 붙여넣으세요. TikTok 열기 → 공유 → 링크 복사 후 여기에 붙여넣으세요.",err_not_tiktok:"TikTok 링크로 보이지 않습니다. tiktok.com, vt.tiktok.com 또는 vm.tiktok.com 링크를 붙여넣으세요.",
+    err_fetch:"그 동영상을 가져올 수 없었습니다. 비공개, 삭제됨 또는 지역 제한일 수 있습니다. TikTok에서 링크를 다시 복사해(공유 → 링크 복사) 다시 시도하세요.",paste_empty_btn:"비어 있음!",paste_tap_box:"👇 상자 누르기",
+    paste_hint_html:"👆 <b>이제 위 상자를 길게 누른</b> 다음 <b>붙여넣기</b>를 누르세요.<br>링크가 도착하면 자동으로 동영상 검색을 시작합니다. 더 누를 것이 없습니다.<br><span style=\"opacity:.85\">브라우저가 버튼이 클립보드를 직접 읽는 것을 허용하지 않습니다.</span>",clipboard_empty_html:"클립보드가 비어 있습니다 — 먼저 <b>공유 → 링크 복사</b>로 TikTok 링크를 복사한 다음 <b>붙여넣기</b>를 다시 누르세요.",dl_downloading:"다운로드 중… {pct}%",
+    dl_downloading_mb:"다운로드 중… {mb} MB",dl_wait:"다운로드 중입니다. 잠시 기다려 주세요…",dl_progress:"다운로드 중… <b>{pct}%</b> ({mb} MB) — 이 페이지에 머물러 주세요.",
+    dl_progress_mb:"다운로드 중… <b>{mb} MB</b> — 이 페이지에 머물러 주세요.",dl_saved_btn:"✓ 저장됨 — 다시 다운로드",dl_saved_html:"✅ <b>다운로드 완료!</b> 파일: <b>{file}</b> — 다운로드 폴더 / 갤러리를 확인하세요.<br>브라우저가 아래에서 권한을 요청하면 <b>허용 / 다운로드</b>를 누르세요. 보통 한 번만 하는 보안 확인입니다.",
+    dl_fail_html:"⚠️ 이 파일을 직접 다운로드할 수 없었습니다(네트워크/CORS 차단). 버튼을 다시 누르세요. 그래도 실패하면 마지막 수단으로 <a href=\"{url}\" target=\"_blank\" rel=\"noopener\">여기를 눌러 파일을 연</a> 다음 ⋮ 메뉴 / 길게 눌러 <b>다운로드</b>를 선택하세요.",stat_long:"{v} 길이",stat_views:"{v} 조회",
+    stat_likes:"{v} 좋아요",stat_comments:"{v} 댓글",stat_shares:"{v} 공유",
+    creator_default:"TikTok 크리에이터",video_default:"TikTok 동영상",opt_hd:"HD 다운로드",
+    opt_sd:"SD 다운로드",opt_video:"동영상 다운로드",opt_mp3:"MP3 오디오 다운로드",
+    no_watermark:"워터마크 없음",bg_music:"배경음악",photo_alt:"TikTok 사진 {n} — 눌러서 전체 크기로 다운로드",
+    cover_alt:"TikTok 동영상 커버",avatar_alt:"TikTok 크리에이터 프로필 사진"
+  },
+  zh:{
+    doc_title:"TokSave - 无水印TikTok视频下载器 HD免费",nav_how:"使用方法",nav_features:"功能",
+    nav_faq:"常见问题",lang_label:"语言",theme_light:"浅色",
+    theme_dark:"深色",theme_to_light:"切换到浅色主题",theme_to_dark:"切换到深色主题",
+    theme_title:"深色 / 浅色主题",hero_title:"TikTok视频下载器<br><span class=\"c\">无</span><span class=\"p\">水印</span>",hero_p:"TokSave是一款免费的<strong>TikTok视频下载器</strong>：粘贴任何TikTok链接，即可<strong>下载无水印的TikTok视频</strong>高清版。您还可以保存MP3音频或照片幻灯片——无需应用，无需注册。",
+    hero_p2:"在任何手机、平板电脑或电脑上免费快速使用——全球通用。",placeholder:"在此粘贴TikTok链接…  https://www.tiktok.com/@user/video/…",input_aria:"TikTok视频链接",
+    paste:"粘贴",pasting:"正在粘贴…",pasted:"✓ 已粘贴",
+    download_video:"下载视频",fetching:"正在查找视频…",tool_note:"支持tiktok.com、vt.tiktok.com和vm.tiktok.com链接 · HD视频 · MP3音频 · 照片幻灯片",
+    preview_show:"预览",preview_hide:"隐藏预览",preview_small:"下载前观看视频",
+    preview_note:"这只是用于观看——如果您喜欢，请用下面的按钮下载HD / SD / MP3。",save_hint:"点击下载按钮，文件将<b>直接</b>保存到您的设备——不会打开新页面。",save_hint_video:"先点击<b>▶ 预览</b>观看视频，然后HD / SD / MP3按钮会<b>直接</b>下载文件——没有新页面，也不需要额外权限。如果浏览器询问，请点击<b>允许 / 下载</b>；这是一次性安全检查。",
+    save_hint_photo:"点击任何照片即可直接以完整尺寸下载。",again:"下载另一个视频",ad_native:"广告 · Native Banner",
+    ad_direct:"广告 · Direct Link",ad_728:"广告 · 728×90",ad_300:"广告 · 300×250",
+    ad_160300:"广告 · 160×300",ad_468:"广告 · 468×60",ad_160600:"广告 · 160×600",
+    ad_space_native:"<b>广告位 — Native Banner</b><br>您的广告可以出现在这里",ad_space_728:"<b>广告位 — 728×90</b><br>您的广告可以出现在这里",ad_space_300:"<b>广告位 — 300×250</b><br>您的广告可以出现在这里",
+    ad_space_160300:"<b>广告位<br>160×300</b><br>您的广告可以出现在这里",ad_space_468:"<b>广告位 — 468×60</b> · 您的广告可以出现在这里",ad_space_160600:"<b>广告位<br>160×600</b><br>您的广告可以出现在这里",
+    ad_space_320:"<b>广告位 — 320×50</b> · 您的广告可以出现在这里",direct_link_text:"赞助——查看此优惠",close_ad:"关闭广告",
+    how_h2:"如何下载无水印的TikTok视频",how_sub:"只需三步。无需安装应用，无需注册。",step1_h:"复制链接",
+    step1_p:"打开TikTok，点击视频上的<b>分享</b>，然后点击<b>复制链接</b>。",step2_h:"粘贴到这里",step2_p:"将链接粘贴到上方框中，然后点击<b>下载视频</b>。",
+    step3_h:"以HD保存",step3_p:"选择<b>无水印HD</b>、普通版，或仅<b>MP3</b>声音。",feat_h2:"为什么使用这个TikTok下载器？",
+    feat_sub:"专为在任何手机上快速运行而设计，即使移动数据缓慢。",feat1_h:"HD，无水印",feat1_p:"干净的原始画质——保存的视频上没有TikTok标志。",
+    feat2_h:"MP3音频下载",feat2_p:"仅将任何TikTok的歌曲或声音保存为MP3文件。",feat3_h:"还有照片幻灯片",
+    feat3_p:"照片帖子？一键以完整尺寸下载每张图片。",feat4_h:"免费使用",feat4_p:"无需账号，无需应用。可在Android、iPhone和电脑上使用。",
+    faq_h2:"TikTok下载器——常见问题",faq_sub:"关于使用TokSave下载TikTok视频的简短回答。",faq1_q:"如何下载无水印的TikTok视频？",
+    faq1_a:"从TikTok的分享菜单复制视频链接，将其粘贴到此页面顶部的框中，点击下载视频，然后选择“下载HD——无水印”。干净的HD文件将直接保存到您的设备。",faq2_q:"TokSave免费吗？我需要账号吗？",faq2_a:"是的，完全免费。无需注册，无需安装应用，可在Android、iPhone、平板电脑或电脑的任何浏览器中使用。",
+    faq3_q:"我可以只下载音乐 / MP3吗？",faq3_a:"可以。粘贴链接后，选择“下载MP3音频”，您将仅获得视频的声音作为MP3文件。",faq4_q:"下载的视频去哪里了？",
+    faq4_a:"在Android上，它会进入下载文件夹，通常会出现在图库中。在iPhone上，打开文件应用→下载，或从那里保存到照片。下载直接在此页面开始。",faq5_q:"为什么我的链接不起作用？",faq5_a:"确保您从分享→复制链接复制了完整链接，并且视频是公开的。私人、已删除或区域锁定的视频无法获取。请重新复制链接并重试。",
+    faq6_q:"我可以下载TikTok照片幻灯片吗？",faq6_a:"可以——粘贴照片帖子链接，TokSave会显示每张图片供您以完整尺寸保存，背景音乐也可作为MP3获取。",faq7_q:"它可以在iPhone和Android上使用吗？",
+    faq7_a:"可以。TokSave在浏览器中运行，因此可在Android、iPhone、平板电脑和电脑上使用——无需安装任何东西。",owner_summary:"网站所有者——Adsterra广告设置指南（所有格式）",footer1:"免费TikTok视频下载器——无水印HD、MP3音频、照片幻灯片。",
+    footer2:"TokSave与TikTok或ByteDance无关。",err_empty:"请先粘贴TikTok链接。打开TikTok→分享→复制链接，然后粘贴到这里。",err_not_tiktok:"这看起来不像TikTok链接。请粘贴tiktok.com、vt.tiktok.com或vm.tiktok.com链接。",
+    err_fetch:"无法获取该视频。它可能是私人的、已删除或区域锁定。请从TikTok重新复制链接（分享→复制链接）并重试。",paste_empty_btn:"为空！",paste_tap_box:"👇 点击框",
+    paste_hint_html:"👆 <b>现在长按上方框</b>，然后点击<b>粘贴</b>。<br>链接一到，我们就会自动开始查找视频——无需再点击其他内容。<br><span style=\"opacity:.85\">您的浏览器不允许按钮直接读取剪贴板。</span>",clipboard_empty_html:"您的剪贴板为空——请先通过<b>分享→复制链接</b>复制TikTok链接，然后再次点击<b>粘贴</b>。",dl_downloading:"正在下载… {pct}%",
+    dl_downloading_mb:"正在下载… {mb} MB",dl_wait:"正在下载，请稍候…",dl_progress:"正在下载… <b>{pct}%</b> ({mb} MB) — 请留在此页面。",
+    dl_progress_mb:"正在下载… <b>{mb} MB</b> — 请留在此页面。",dl_saved_btn:"✓ 已保存——重新下载",dl_saved_html:"✅ <b>下载完成！</b>文件：<b>{file}</b>——请检查您的下载文件夹/图库。<br>如果浏览器在底部请求权限，请点击<b>允许 / 下载</b>——这是它的安全检查，通常只有一次。",
+    dl_fail_html:"⚠️ 此文件无法直接下载（网络/CORS阻止）。请再次点击按钮；如果仍失败，作为最后手段<a href=\"{url}\" target=\"_blank\" rel=\"noopener\">点击此处打开文件</a>，然后使用⋮菜单/长按并选择<b>下载</b>。",stat_long:"{v}时长",stat_views:"{v}次观看",
+    stat_likes:"{v}点赞",stat_comments:"{v}条评论",stat_shares:"{v}次分享",
+    creator_default:"TikTok创作者",video_default:"TikTok视频",opt_hd:"下载HD",
+    opt_sd:"下载SD",opt_video:"下载视频",opt_mp3:"下载MP3音频",
+    no_watermark:"无水印",bg_music:"背景音乐",photo_alt:"TikTok照片 {n}——点击以完整尺寸下载",
+    cover_alt:"TikTok视频封面",avatar_alt:"TikTok创作者头像"
   }
   };
   var curLang = "en";
@@ -1785,7 +2399,7 @@
 
 
   /* ---------- language picker (custom dropdown) ---------- */
-  var LANG_NAMES = {en:"English",bn:"বাংলা",es:"Español",hi:"हिन्दी",ar:"العربية",pt:"Português",id:"Bahasa Indonesia"};
+  var LANG_NAMES = {en:"English",bn:"বাংলা",es:"Español",hi:"हिन्दी",ar:"العربية",pt:"Português",id:"Bahasa Indonesia",ur:"اردو",fr:"Français",de:"Deutsch",ru:"Русский",tr:"Türkçe",vi:"Tiếng Việt",th:"ไทย",fil:"Filipino",ms:"Bahasa Melayu",it:"Italiano",ja:"日本語",ko:"한국어",zh:"中文简体"};
   var langPicker = document.getElementById("langPicker");
   var langBtn = document.getElementById("langBtn");
   var langMenu = document.getElementById("langMenu");
@@ -1805,6 +2419,8 @@
   function openLangMenu(focusSelected){
     langPicker.classList.add("open");
     langBtn.setAttribute("aria-expanded", "true");
+    var activeOpt = langMenu.querySelector(".lang-option.active");
+    if(activeOpt) activeOpt.scrollIntoView({block:"nearest"});
     if(focusSelected){
       var sel = langMenu.querySelector(".lang-option.active") || langOptions[0];
       if(sel) sel.focus({preventScroll:true});
@@ -1854,7 +2470,7 @@
     if(!I18N[lang]) lang = "en";
     curLang = lang;
     document.documentElement.setAttribute("lang", lang);
-    document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+    document.documentElement.setAttribute("dir", (lang === "ar" || lang === "ur") ? "rtl" : "ltr");
     if(save){
       manualLangChosen = true;
       try { localStorage.setItem("toksave-lang", lang); } catch(e){}
@@ -1886,6 +2502,11 @@
      Bangladesh -> বাংলা, USA/UK/Canada/Australia -> English, India -> हिन्दी,
      Spain/Mexico/… -> Español, Saudi/UAE/Egypt/… -> العربية,
      Brazil/Portugal -> Português, Indonesia -> Bahasa Indonesia,
+     Pakistan -> اردو, France/Belgium -> Français, Germany/Austria/
+     Switzerland -> Deutsch, Russia/Kazakhstan -> Русский, Türkiye ->
+     Türkçe, Vietnam -> Tiếng Việt, Thailand -> ไทย, Philippines ->
+     Filipino, Malaysia -> Bahasa Melayu, Italy -> Italiano, Japan ->
+     日本語, Korea -> 한국어, China/Taiwan/Singapore -> 中文简体,
      anywhere else -> English.
      Runs only when no language was ever saved by hand, never blocks the
      page, and the auto choice itself is NOT saved — so it re-detects on
@@ -1895,14 +2516,21 @@
   if(!hasSavedLang && window.fetch){
     var COUNTRY_LANG = {
       BD:"bn",
-      US:"en",GB:"en",CA:"en",AU:"en",NZ:"en",IE:"en",ZA:"en",NG:"en",KE:"en",GH:"en",PH:"en",SG:"en",
+      US:"en",GB:"en",CA:"en",AU:"en",NZ:"en",IE:"en",ZA:"en",NG:"en",KE:"en",GH:"en",
       IN:"hi",
       ES:"es",MX:"es",AR:"es",CO:"es",PE:"es",CL:"es",VE:"es",EC:"es",GT:"es",CU:"es",
       BO:"es",DO:"es",HN:"es",PY:"es",SV:"es",NI:"es",CR:"es",PA:"es",UY:"es",PR:"es",
       SA:"ar",AE:"ar",EG:"ar",QA:"ar",KW:"ar",OM:"ar",BH:"ar",JO:"ar",LB:"ar",IQ:"ar",
       SY:"ar",YE:"ar",LY:"ar",TN:"ar",DZ:"ar",MA:"ar",SD:"ar",PS:"ar",
       BR:"pt",PT:"pt",AO:"pt",MZ:"pt",CV:"pt",
-      ID:"id"
+      ID:"id",
+      PK:"ur",
+      FR:"fr",BE:"fr",LU:"fr",MC:"fr",SN:"fr",CI:"fr",CM:"fr",
+      DE:"de",AT:"de",CH:"de",LI:"de",
+      RU:"ru",KZ:"ru",BY:"ru",KG:"ru",
+      TR:"tr",VN:"vi",TH:"th",PH:"fil",MY:"ms",BN:"ms",
+      IT:"it",JP:"ja",KR:"ko",
+      CN:"zh",TW:"zh",SG:"zh",HK:"zh"
     };
     var fetchCountry = function(url){
       var controller = null, timer = null;
@@ -1931,6 +2559,8 @@
           if(localStorage.getItem("toksave-lang")) return;
         } catch(e){}
         var lang = COUNTRY_LANG[country] || "en";
+        /* Canada: keep French when the browser itself is French (CA-fr). */
+        if(country === "CA" && /^fr/i.test(navigator.language || "")) lang = "fr";
         if(lang !== curLang) applyLang(lang, false);
       })
       .catch(function(){ /* offline/blocked: keep the browser-language guess */ });
