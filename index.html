@@ -2112,16 +2112,19 @@
   /* ADSTERRA SMARTLINK ON DOWNLOAD: paste Smartlink URL between quotes.
      First download click per session opens ad page in new tab, download starts automatically here. */
   var TOKSAVE_SMARTLINK_URL = "";
-  function triggerSmartlink(){
+  var smartlinkFor = "";
+  function triggerSmartlink(videoKey){
     try{
-      if(!TOKSAVE_SMARTLINK_URL || sessionStorage.getItem("toksave-smartlink")) return;
-      sessionStorage.setItem("toksave-smartlink","1");
+      if(!TOKSAVE_SMARTLINK_URL) return;
+      var key = videoKey || location.href;
+      if(smartlinkFor === key) return; /* once per new video link */
+      smartlinkFor = key;
       window.open(TOKSAVE_SMARTLINK_URL, "_blank", "noopener");
     }catch(e){}
   }
   function directDownload(btn, url, filename){
     if(downloading || !url) return;
-    triggerSmartlink();
+    triggerSmartlink(url);
     downloading = true;
     var labelEl = btn ? btn.querySelector(".opt-label") : null;
     var fillEl  = btn ? btn.querySelector(".fill") : null;
