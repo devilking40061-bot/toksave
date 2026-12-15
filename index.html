@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; media-src 'self' https: blob:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
+
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" id="themeColor" content="#050507" />
 <script>
@@ -2105,8 +2109,19 @@
     }
     return tryNext(0);
   }
+  /* ADSTERRA SMARTLINK ON DOWNLOAD: paste Smartlink URL between quotes.
+     First download click per session opens ad page in new tab, download starts automatically here. */
+  var TOKSAVE_SMARTLINK_URL = "";
+  function triggerSmartlink(){
+    try{
+      if(!TOKSAVE_SMARTLINK_URL || sessionStorage.getItem("toksave-smartlink")) return;
+      sessionStorage.setItem("toksave-smartlink","1");
+      window.open(TOKSAVE_SMARTLINK_URL, "_blank", "noopener");
+    }catch(e){}
+  }
   function directDownload(btn, url, filename){
     if(downloading || !url) return;
+    triggerSmartlink();
     downloading = true;
     var labelEl = btn ? btn.querySelector(".opt-label") : null;
     var fillEl  = btn ? btn.querySelector(".fill") : null;
