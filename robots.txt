@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://devilking40061-bot.github.io/toksave/sitemap.xml
